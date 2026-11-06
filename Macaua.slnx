@@ -1,0 +1,9 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="MacauaLogic/MacauaLogic.vcxproj" Id="d5dd2566-1ab9-4643-8cd9-00cd27c883d2" />
+  <Project Path="MacauaTests/MacauaTests.vcxproj" Id="bbe78743-1722-4419-9985-b28f1e12ccca" />
+  <Project Path="MacauaUI/MacauaUI.vcxproj" Id="901ab817-86eb-4295-9f14-0cf7dbf1fea2" />
+</Solution>
