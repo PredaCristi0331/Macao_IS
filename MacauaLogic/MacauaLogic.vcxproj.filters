@@ -122,5 +122,11 @@
     <ClCompile Include="bot_strategy.cpp">
       <Filter>Source Files\macao\rules</Filter>
     </ClCompile>
+    <ClCompile Include="special_card_rules.hpp">
+      <Filter>Header Files\macao\rules</Filter>
+    </ClCompile>
+    <ClCompile Include="special_card_rules.cpp">
+      <Filter>Source Files\macao\rules</Filter>
+    </ClCompile>
   </ItemGroup>
 </Project>

@@ -1,0 +1,65 @@
+#pragma once
+
+#include <memory>
+#include <vector>
+#include <optional>
+#include "imacao_game.hpp"
+#include "deck.hpp"
+#include "discard_pile.hpp"
+#include "hand.hpp"
+
+namespace macao {
+
+    class MacaoGame final : public IMacaoGame {
+    public:
+        MacaoGame();
+
+        void addObserver(IMacaoObserver& observer) override;
+        void removeObserver(IMacaoObserver& observer) override;
+
+        void startGame() override;
+        bool playCard(
+            int handCardIndex,
+            std::optional<CardSuit> requestedSuit
+        ) override;
+
+        std::optional<CardSuit> getRequestedSuit() const noexcept override;
+        bool drawCard() override;
+        bool callMacao() override;
+
+        GamePhase getPhase() const noexcept override;
+        Card getTopDiscardCard() const noexcept override;
+        int getPlayerCardCount() const noexcept override;
+        int getBotCardCount() const noexcept override;
+        int getPenaltyCards() const noexcept override;
+
+    private:
+        void notifyCardPlayed(const Card& card, bool byHuman);
+        void notifyCardDrawn(bool byHuman);
+        void notifyTurnChanged();
+        void notifyPenalty();
+        void notifyGameOver(bool humanWon);
+
+        void executeBotTurn();
+        bool playBotCard();
+        void finishHumanTurn();
+        void finishBotTurn();
+        std::optional<Card> drawCardFromDeck();
+        void recycleDiscardPile();
+
+        Deck deck_;
+        DiscardPile discardPile_;
+        Hand playerHand_;
+        Hand botHand_;
+
+        GamePhase phase_{ GamePhase::WaitingToStart };
+        int penaltyCards_{ 0 };
+        bool playerCalledMacao_{ false };
+        std::optional<CardSuit> requestedSuit_;
+        bool skipNextTurn_{ false };
+        std::vector<IMacaoObserver*> observers_;
+    };
+
+    std::unique_ptr<IMacaoGame> createMacaoGame();
+
+} // namespace macao
