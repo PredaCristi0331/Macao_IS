@@ -139,13 +139,22 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="card_renderer.hpp" />
     <ClInclude Include="framework.h" />
+    <ClInclude Include="input_manager.hpp" />
+    <ClInclude Include="macao_observer.hpp" />
     <ClInclude Include="MacauaUI.h" />
+    <ClInclude Include="renderer.hpp" />
     <ClInclude Include="Resource.h" />
     <ClInclude Include="targetver.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="card_renderer.cpp" />
+    <ClCompile Include="input_manager.cpp" />
+    <ClCompile Include="macao_observer.cpp" />
     <ClCompile Include="MacauaUI.cpp" />
+    <ClCompile Include="main.cpp" />
+    <ClCompile Include="renderer.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="MacauaUI.rc" />

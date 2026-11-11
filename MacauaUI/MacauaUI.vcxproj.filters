@@ -13,6 +13,36 @@
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
       <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
     </Filter>
+    <Filter Include="Assets">
+      <UniqueIdentifier>{28b80635-1a06-458f-b35f-201b2d4083f4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Assets\cards">
+      <UniqueIdentifier>{b936f01d-6a65-47bf-ae64-b5d788fe22c0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Assets\fonts">
+      <UniqueIdentifier>{60d77b6d-bcad-45a0-b802-dede4b562721}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Assets\sounds">
+      <UniqueIdentifier>{16c5dd7d-9c3d-4b05-a37c-23eced760450}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\macao">
+      <UniqueIdentifier>{b2818a81-078f-4603-b1ab-afdba9f7ad81}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\macao\input">
+      <UniqueIdentifier>{8b8cd09a-6512-480a-bb70-5bfe520fe651}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\macao\rendering">
+      <UniqueIdentifier>{ec769232-4503-4833-8db9-1898df0086f9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\macao">
+      <UniqueIdentifier>{69b9fcb9-b8f0-4f47-af81-5d6e0d85d29d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\macao\input">
+      <UniqueIdentifier>{f7e4ceb6-a261-43e3-b12b-6350148cfe86}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\macao\rendering">
+      <UniqueIdentifier>{e42b5bcc-297b-4140-8cff-b47897208761}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="framework.h">
@@ -27,10 +57,37 @@
     <ClInclude Include="MacauaUI.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="input_manager.hpp">
+      <Filter>Header Files\macao\input</Filter>
+    </ClInclude>
+    <ClInclude Include="renderer.hpp">
+      <Filter>Header Files\macao\rendering</Filter>
+    </ClInclude>
+    <ClInclude Include="card_renderer.hpp">
+      <Filter>Header Files\macao\rendering</Filter>
+    </ClInclude>
+    <ClInclude Include="macao_observer.hpp">
+      <Filter>Header Files\macao\rendering</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="MacauaUI.cpp">
       <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="input_manager.cpp">
+      <Filter>Source Files\macao\input</Filter>
+    </ClCompile>
+    <ClCompile Include="renderer.cpp">
+      <Filter>Source Files\macao\rendering</Filter>
+    </ClCompile>
+    <ClCompile Include="card_renderer.cpp">
+      <Filter>Source Files\macao\rendering</Filter>
+    </ClCompile>
+    <ClCompile Include="macao_observer.cpp">
+      <Filter>Source Files\macao\rendering</Filter>
+    </ClCompile>
+    <ClCompile Include="main.cpp">
+      <Filter>Source Files\macao</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
