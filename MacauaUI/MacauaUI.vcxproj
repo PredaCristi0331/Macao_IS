@@ -154,6 +154,11 @@
     <Image Include="MacauaUI.ico" />
     <Image Include="small.ico" />
   </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\MacauaLogic\MacauaLogic.vcxproj">
+      <Project>{d5dd2566-1ab9-4643-8cd9-00cd27c883d2}</Project>
+    </ProjectReference>
+  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>

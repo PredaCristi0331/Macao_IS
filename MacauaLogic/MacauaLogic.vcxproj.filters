@@ -13,6 +13,36 @@
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
       <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
     </Filter>
+    <Filter Include="Header Files\macao">
+      <UniqueIdentifier>{65cd0aec-b028-41be-8915-7f68642c0aef}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\macao\api">
+      <UniqueIdentifier>{b2207693-9f8e-4892-bd26-f322e7d6b166}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\macao\core">
+      <UniqueIdentifier>{59a83478-9b6a-45f3-b5b3-6f2ac34561f4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\macao\game">
+      <UniqueIdentifier>{87279e7b-54ec-438d-b6bd-55295158540e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\macao\cards">
+      <UniqueIdentifier>{f1d0609d-9d34-4053-b6f8-43fe0668f23b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\macao\rules">
+      <UniqueIdentifier>{b38c1ec7-0327-439d-95b0-a2b1d6268746}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\macao">
+      <UniqueIdentifier>{6666d6ad-1710-4e5f-ab89-a9f6cb5d7f5f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\macao\game">
+      <UniqueIdentifier>{91bbe09d-722a-461e-a12f-11867fd0ecd8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\macao\cards">
+      <UniqueIdentifier>{7825aacf-71b2-41d0-93a2-228d30df4aad}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\macao\rules">
+      <UniqueIdentifier>{d4f5c9d0-9174-4c61-b78a-e6b7ab6c0b47}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="framework.h">
@@ -21,6 +51,42 @@
     <ClInclude Include="pch.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="imacao_game.hpp">
+      <Filter>Header Files\macao\api</Filter>
+    </ClInclude>
+    <ClInclude Include="imacao_observer.hpp">
+      <Filter>Header Files\macao\api</Filter>
+    </ClInclude>
+    <ClInclude Include="card_types.hpp">
+      <Filter>Header Files\macao\core</Filter>
+    </ClInclude>
+    <ClInclude Include="card.hpp">
+      <Filter>Header Files\macao\core</Filter>
+    </ClInclude>
+    <ClInclude Include="macao_game.hpp">
+      <Filter>Header Files\macao\game</Filter>
+    </ClInclude>
+    <ClInclude Include="game_state.hpp">
+      <Filter>Header Files\macao\game</Filter>
+    </ClInclude>
+    <ClInclude Include="player.hpp">
+      <Filter>Header Files\macao\game</Filter>
+    </ClInclude>
+    <ClInclude Include="deck.hpp">
+      <Filter>Header Files\macao\cards</Filter>
+    </ClInclude>
+    <ClInclude Include="hand.hpp">
+      <Filter>Header Files\macao\cards</Filter>
+    </ClInclude>
+    <ClInclude Include="card_rules.hpp">
+      <Filter>Header Files\macao\rules</Filter>
+    </ClInclude>
+    <ClInclude Include="penalty_rules.hpp">
+      <Filter>Header Files\macao\rules</Filter>
+    </ClInclude>
+    <ClInclude Include="bot_strategy.hpp">
+      <Filter>Header Files\macao\rules</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="MacauaLogic.cpp">
@@ -28,6 +94,33 @@
     </ClCompile>
     <ClCompile Include="pch.cpp">
       <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="game_event.hpp">
+      <Filter>Header Files\macao\core</Filter>
+    </ClCompile>
+    <ClCompile Include="discard_pile.hpp">
+      <Filter>Header Files\macao\cards</Filter>
+    </ClCompile>
+    <ClCompile Include="macao_game.cpp">
+      <Filter>Source Files\macao\game</Filter>
+    </ClCompile>
+    <ClCompile Include="deck.cpp">
+      <Filter>Source Files\macao\cards</Filter>
+    </ClCompile>
+    <ClCompile Include="discard_pile.cpp">
+      <Filter>Source Files\macao\cards</Filter>
+    </ClCompile>
+    <ClCompile Include="hand.cpp">
+      <Filter>Source Files\macao\cards</Filter>
+    </ClCompile>
+    <ClCompile Include="card_rules.cpp">
+      <Filter>Source Files\macao\rules</Filter>
+    </ClCompile>
+    <ClCompile Include="penalty_rules.cpp">
+      <Filter>Source Files\macao\rules</Filter>
+    </ClCompile>
+    <ClCompile Include="bot_strategy.cpp">
+      <Filter>Source Files\macao\rules</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>
