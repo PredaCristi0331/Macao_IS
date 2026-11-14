@@ -46,6 +46,7 @@ namespace macao {
         void finishBotTurn();
         std::optional<Card> drawCardFromDeck();
         void recycleDiscardPile();
+        void continueAfterMacaoCall();
 
         Deck deck_;
         DiscardPile discardPile_;
@@ -58,6 +59,7 @@ namespace macao {
         std::optional<CardSuit> requestedSuit_;
         bool skipNextTurn_{ false };
         std::vector<IMacaoObserver*> observers_;
+        bool awaitingMacaoCall_{ false };
     };
 
     std::unique_ptr<IMacaoGame> createMacaoGame();

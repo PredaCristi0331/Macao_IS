@@ -6,6 +6,7 @@
 #include "card_rules.hpp"
 #include "penalty_rules.hpp"
 #include "special_card_rules.hpp"
+#include "bot_strategy.hpp"
 
 namespace macao {
 
@@ -80,11 +81,21 @@ namespace macao {
             return true;
         }
 
+        if (playerHand_.size() == 1) {
+            awaitingMacaoCall_ = true;
+            playerCalledMacao_ = false;
+            return true;
+        }
+
         finishHumanTurn();
         return true;
     }
 
     bool MacaoGame::drawCard() {
+        if (awaitingMacaoCall_) {
+            return false;
+        }
+
         if (phase_ != GamePhase::PlayerTurn) {
             return false;
         }
@@ -118,11 +129,13 @@ namespace macao {
 
     bool MacaoGame::callMacao() {
         if (phase_ != GamePhase::PlayerTurn ||
+            !awaitingMacaoCall_ ||
             playerHand_.size() != 1) {
             return false;
         }
 
         playerCalledMacao_ = true;
+        awaitingMacaoCall_ = false;
 
         for (IMacaoObserver* observer : observers_) {
             if (observer != nullptr) {
@@ -130,6 +143,7 @@ namespace macao {
             }
         }
 
+        continueAfterMacaoCall();
         return true;
     }
 
@@ -171,29 +185,33 @@ namespace macao {
             return false;
         }
 
-        const Card topCard = discardPile_.top();
+        const int cardIndex = BotStrategy::chooseCardIndex(
+            botHand_,
+            discardPile_.top(),
+            penaltyCards_
+        );
 
-        for (int index = 0; index < botHand_.size(); ++index) {
-            const Card card = botHand_.at(index);
-
-            if (!CardRules::canPlay(
-                card,
-                topCard,
-                penaltyCards_)) {
-                continue;
-            }
-
-            botHand_.removeAt(index);
-            discardPile_.place(card);
-
-            penaltyCards_ =
-                PenaltyRules::addPenalty(penaltyCards_, card);
-
-            notifyCardPlayed(card, false);
-            return true;
+        if (cardIndex < 0) {
+            return false;
         }
 
-        return false;
+        const Card card = botHand_.at(cardIndex);
+
+        botHand_.removeAt(cardIndex);
+        discardPile_.place(card);
+
+        penaltyCards_ =
+            PenaltyRules::addPenalty(
+                penaltyCards_,
+                card
+            );
+
+        if (penaltyCards_ > 0) {
+            notifyPenalty();
+        }
+
+        notifyCardPlayed(card, false);
+        return true;
     }
 
     void MacaoGame::addObserver(IMacaoObserver& observer) {
@@ -298,6 +316,10 @@ namespace macao {
 
         deck_.addCards(std::move(recycledCards));
         deck_.shuffle();
+    }
+
+    void MacaoGame::continueAfterMacaoCall() {
+        finishHumanTurn();
     }
 
 } // namespace macao

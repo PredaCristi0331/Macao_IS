@@ -186,6 +186,9 @@
     <ClCompile Include="special_card_rules.cpp" />
     <ClCompile Include="special_card_rules.hpp" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="game_rules.json" />
+  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
