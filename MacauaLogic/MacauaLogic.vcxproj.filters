@@ -43,6 +43,9 @@
     <Filter Include="Source Files\macao\rules">
       <UniqueIdentifier>{d4f5c9d0-9174-4c61-b78a-e6b7ab6c0b47}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Resource Files\config">
+      <UniqueIdentifier>{edf64dc6-5712-491f-a605-509d89089fcb}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="framework.h">
@@ -128,5 +131,10 @@
     <ClCompile Include="special_card_rules.cpp">
       <Filter>Source Files\macao\rules</Filter>
     </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="game_rules.json">
+      <Filter>Resource Files\config</Filter>
+    </None>
   </ItemGroup>
 </Project>
