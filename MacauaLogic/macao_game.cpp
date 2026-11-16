@@ -322,4 +322,8 @@ namespace macao {
         finishHumanTurn();
     }
 
+    Card MacaoGame::getPlayerCard(int index) const {
+        return playerHand_.at(index);
+    }
+
 } // namespace macao

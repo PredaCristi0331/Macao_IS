@@ -32,6 +32,7 @@ namespace macao {
         int getPlayerCardCount() const noexcept override;
         int getBotCardCount() const noexcept override;
         int getPenaltyCards() const noexcept override;
+        Card getPlayerCard(int index) const override;
 
     private:
         void notifyCardPlayed(const Card& card, bool byHuman);
