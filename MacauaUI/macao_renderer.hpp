@@ -3,7 +3,7 @@
 #include <stdexcept>
 #include <SFML/Graphics/RenderWindow.hpp>
 #include <SFML/Graphics/Font.hpp>
-#include "macao_ui_observer.hpp"
+#include "macao_observer.hpp"
 #include "imacao_game.hpp"
 
 namespace macao::ui {
@@ -14,7 +14,7 @@ namespace macao::ui {
 
         void render(
             sf::RenderWindow& window,
-            const MacaoUiObserver& observer,
+            const MacaoObserver& observer,
             const macao::IMacaoGame& game
         ) const;
 

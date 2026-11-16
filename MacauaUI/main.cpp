@@ -3,8 +3,9 @@
 #include <optional>
 #include "imacao_game.hpp"     
 #include "input_manager.hpp"             
-#include "macao_ui_observer.hpp"         
-#include "macao_renderer.hpp"   
+#include "macao_observer.hpp"   
+#include "renderer.hpp"         
+#include "card_renderer.hpp"    
 
 int main() {
     sf::RenderWindow window(
@@ -18,9 +19,9 @@ int main() {
         return 1;
     }
 
-    macao::ui::MacaoUiObserver observer;
+    macao::ui::MacaoObserver observer;
     macao::ui::InputManager inputManager;
-    macao::ui::MacaoRenderer renderer;
+    macao::ui::Renderer renderer;
 
     game->addObserver(observer);
     game->startGame();
@@ -81,8 +82,8 @@ int main() {
 
         renderer.render(
             window,
-            observer,
-            *game
+            *game,
+            observer
         );
 
     }

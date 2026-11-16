@@ -147,7 +147,6 @@
     <ClInclude Include="input_manager.hpp" />
     <ClInclude Include="macao_observer.hpp" />
     <ClInclude Include="macao_renderer.hpp" />
-    <ClInclude Include="macao_ui_observer.hpp" />
     <ClInclude Include="MacauaUI.h" />
     <ClInclude Include="renderer.hpp" />
     <ClInclude Include="Resource.h" />

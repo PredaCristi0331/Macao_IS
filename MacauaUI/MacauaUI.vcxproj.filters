@@ -46,6 +46,9 @@
     <Filter Include="Header Files\macao\observers">
       <UniqueIdentifier>{72e30cd3-4288-47f3-9874-438ff3e589a6}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Source Files\macao\observers">
+      <UniqueIdentifier>{e543c714-96cd-4b78-818a-f54d4ba0a6c1}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="framework.h">
@@ -69,17 +72,14 @@
     <ClInclude Include="card_renderer.hpp">
       <Filter>Header Files\macao\rendering</Filter>
     </ClInclude>
-    <ClInclude Include="macao_observer.hpp">
-      <Filter>Header Files\macao\rendering</Filter>
-    </ClInclude>
     <ClInclude Include="macao_renderer.hpp">
       <Filter>Header Files\macao\rendering</Filter>
     </ClInclude>
-    <ClInclude Include="macao_ui_observer.hpp">
-      <Filter>Header Files\macao\observers</Filter>
-    </ClInclude>
     <ClInclude Include="card_text.hpp">
       <Filter>Header Files\macao\rendering</Filter>
+    </ClInclude>
+    <ClInclude Include="macao_observer.hpp">
+      <Filter>Header Files\macao\observers</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -95,9 +95,6 @@
     <ClCompile Include="card_renderer.cpp">
       <Filter>Source Files\macao\rendering</Filter>
     </ClCompile>
-    <ClCompile Include="macao_observer.cpp">
-      <Filter>Source Files\macao\rendering</Filter>
-    </ClCompile>
     <ClCompile Include="main.cpp">
       <Filter>Source Files\macao</Filter>
     </ClCompile>
@@ -106,6 +103,9 @@
     </ClCompile>
     <ClCompile Include="card_text.cpp">
       <Filter>Source Files\macao\rendering</Filter>
+    </ClCompile>
+    <ClCompile Include="macao_observer.cpp">
+      <Filter>Source Files\macao\observers</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

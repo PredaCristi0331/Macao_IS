@@ -14,7 +14,7 @@ namespace macao::ui {
 
     void MacaoRenderer::render(
         sf::RenderWindow& window,
-        const MacaoUiObserver& observer,
+        const MacaoObserver& observer,
         const macao::IMacaoGame& game
     ) const {
         window.clear(sf::Color(30, 120, 70));
@@ -26,7 +26,7 @@ namespace macao::ui {
 
         sf::Text message;
         message.setFont(font_);
-        message.setString(observer.lastMessage());
+        message.setString(observer.message());
         message.setCharacterSize(20);
         message.setFillColor(sf::Color::White);
         message.setPosition(20.0F, 90.0F);
