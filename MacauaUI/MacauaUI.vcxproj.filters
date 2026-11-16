@@ -43,6 +43,9 @@
     <Filter Include="Source Files\macao\rendering">
       <UniqueIdentifier>{e42b5bcc-297b-4140-8cff-b47897208761}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Header Files\macao\observers">
+      <UniqueIdentifier>{72e30cd3-4288-47f3-9874-438ff3e589a6}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="framework.h">
@@ -69,6 +72,15 @@
     <ClInclude Include="macao_observer.hpp">
       <Filter>Header Files\macao\rendering</Filter>
     </ClInclude>
+    <ClInclude Include="macao_renderer.hpp">
+      <Filter>Header Files\macao\rendering</Filter>
+    </ClInclude>
+    <ClInclude Include="macao_ui_observer.hpp">
+      <Filter>Header Files\macao\observers</Filter>
+    </ClInclude>
+    <ClInclude Include="card_text.hpp">
+      <Filter>Header Files\macao\rendering</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="MacauaUI.cpp">
@@ -89,6 +101,12 @@
     <ClCompile Include="main.cpp">
       <Filter>Source Files\macao</Filter>
     </ClCompile>
+    <ClCompile Include="macao_renderer.cpp">
+      <Filter>Source Files\macao\rendering</Filter>
+    </ClCompile>
+    <ClCompile Include="card_text.cpp">
+      <Filter>Source Files\macao\rendering</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="MacauaUI.rc">
@@ -102,5 +120,13 @@
     <Image Include="MacauaUI.ico">
       <Filter>Resource Files</Filter>
     </Image>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Font Include="..\..\..\..\..\Windows\Fonts\arial.ttf">
+      <Filter>Assets\fonts</Filter>
+    </Font>
   </ItemGroup>
 </Project>
