@@ -1,6 +1,7 @@
 #include "bot_strategy.hpp"
 
 #include "card_rules.hpp"
+#include"pch.h"
 
 namespace macao {
 

@@ -1,6 +1,7 @@
 #include "discard_pile.hpp"
 
 #include <stdexcept>
+#include"pch.h"
 
 namespace macao {
 

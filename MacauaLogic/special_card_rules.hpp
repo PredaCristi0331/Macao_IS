@@ -2,6 +2,8 @@
 
 #include "card.hpp"
 
+#include"pch.h"
+
 namespace macao {
 
     class SpecialCardRules {

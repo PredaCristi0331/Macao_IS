@@ -33,11 +33,12 @@ namespace macao {
     };
 
     enum class GameEventType {
+        GameStarted,
         CardPlayed,
         CardDrawn,
         TurnChanged,
         PenaltyAccumulated,
-        PlayerCalledMacao,
+        MacaoCalled,
         GameOver
     };
 

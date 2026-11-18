@@ -1,6 +1,7 @@
 #include "card_rules.hpp"
 
 #include "penalty_rules.hpp"
+#include"pch.h"
 
 namespace macao {
 

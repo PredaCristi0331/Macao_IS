@@ -3,6 +3,7 @@
 #include "hand.hpp"
 #include "card.hpp"
 
+
 namespace macao {
 
     class BotStrategy {

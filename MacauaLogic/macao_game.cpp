@@ -7,6 +7,7 @@
 #include "penalty_rules.hpp"
 #include "special_card_rules.hpp"
 #include "bot_strategy.hpp"
+#include"pch.h"
 
 namespace macao {
 
@@ -325,5 +326,11 @@ namespace macao {
     Card MacaoGame::getPlayerCard(int index) const {
         return playerHand_.at(index);
     }
+
+    std::optional<CardSuit>
+        MacaoGame::getRequestedSuit() const noexcept {
+        return requestedSuit_;
+    }
+
 
 } // namespace macao

@@ -7,6 +7,7 @@
 #include "deck.hpp"
 #include "discard_pile.hpp"
 #include "hand.hpp"
+#include "pch.h"
 
 namespace macao {
 
@@ -33,6 +34,7 @@ namespace macao {
         int getBotCardCount() const noexcept override;
         int getPenaltyCards() const noexcept override;
         Card getPlayerCard(int index) const override;
+
 
     private:
         void notifyCardPlayed(const Card& card, bool byHuman);

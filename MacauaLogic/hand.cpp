@@ -1,6 +1,7 @@
 #include "hand.hpp"
 
 #include <stdexcept>
+#include"pch.h"
 
 namespace macao {
 

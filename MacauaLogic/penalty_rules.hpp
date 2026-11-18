@@ -2,6 +2,7 @@
 
 #include "card.hpp"
 
+
 namespace macao {
 
     class PenaltyRules {

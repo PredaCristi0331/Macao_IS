@@ -4,6 +4,7 @@
 
 #include "card.hpp"
 
+
 namespace macao {
 
     class Hand {

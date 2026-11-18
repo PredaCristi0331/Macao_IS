@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <random>
 
+#include"pch.h"
 namespace macao {
 
     Deck::Deck() {
