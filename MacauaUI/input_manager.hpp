@@ -6,6 +6,7 @@ namespace macao::ui {
 
     enum class UiAction {
         None,
+		StartGame,
         PlaySelectedCard,
         DrawCard,
         CallMacao,

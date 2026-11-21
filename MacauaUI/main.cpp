@@ -14,7 +14,6 @@ int main() {
     );
 
     auto game = macao::createMacaoGame();
-
     if (game == nullptr) {
         return 1;
     }
@@ -24,8 +23,8 @@ int main() {
     macao::ui::Renderer renderer;
 
     game->addObserver(observer);
-    game->startGame();
 
+   
     int selectedCardIndex = -1;
     std::optional<macao::CardSuit> selectedSuit;
 
@@ -33,15 +32,17 @@ int main() {
         sf::Event event{};
 
         while (window.pollEvent(event)) {
-            const auto action =
-                inputManager.processEvent(
-                    event,
-                    selectedCardIndex
-                );
+            const auto action = inputManager.processEvent(event, selectedCardIndex);
 
             switch (action) {
             case macao::ui::UiAction::CloseWindow:
                 window.close();
+                break;
+
+            case macao::ui::UiAction::StartGame:   
+                if (game->getPhase() == macao::GamePhase::WaitingToStart) {
+                    game->startGame();
+                }
                 break;
 
             case macao::ui::UiAction::SelectHearts:
@@ -80,12 +81,7 @@ int main() {
             }
         }
 
-        renderer.render(
-            window,
-            *game,
-            observer
-        );
-
+        renderer.render(window, *game, observer);
     }
 
     game->removeObserver(observer);

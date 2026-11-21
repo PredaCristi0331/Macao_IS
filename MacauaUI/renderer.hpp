@@ -34,6 +34,9 @@ namespace macao::ui {
             sf::RenderWindow& window,
             const macao::IMacaoGame& game
         ) const;
+
+        void drawButtons(sf::RenderWindow& window) const;
+        void drawStartScreen(sf::RenderWindow& window) const;
     };
 
 } // namespace macao::ui

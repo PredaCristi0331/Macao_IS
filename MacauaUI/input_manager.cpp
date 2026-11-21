@@ -48,6 +48,12 @@ namespace macao::ui {
             return UiAction::SelectSpades;
         }
 
+        
+        if (x >= 350 && x <= 550 && y >= 250 && y <= 330) {
+            return UiAction::StartGame;
+        }
+
+
         return UiAction::None;
     }
 
