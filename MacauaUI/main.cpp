@@ -1,13 +1,31 @@
 #include <SFML/Graphics/RenderWindow.hpp>
 #include <SFML/Window/Event.hpp>
+#include <fstream>
+#include <iostream>
 #include <optional>
-#include "imacao_game.hpp"     
-#include "input_manager.hpp"             
-#include "macao_observer.hpp"   
-#include "renderer.hpp"         
-#include "card_renderer.hpp"    
+#include <string>
+#include "imacao_game.hpp"
+#include "input_manager.hpp"
+#include "macao_observer.hpp"
+#include "renderer.hpp"
+#include "card_renderer.hpp"
+
+#include <cstdlib>
+
 
 int main() {
+
+
+
+    const std::string fontPath = "Assets/fonts/arial.ttf";
+    {
+        std::ifstream fontCheck(fontPath, std::ios::binary);
+        if (!fontCheck.good()) {
+
+            // return 1;
+        }
+    }
+
     sf::RenderWindow window(
         sf::VideoMode(900, 600),
         "Macao"
@@ -20,11 +38,10 @@ int main() {
 
     macao::ui::MacaoObserver observer;
     macao::ui::InputManager inputManager;
-    macao::ui::Renderer renderer;
+    macao::ui::Renderer renderer(fontPath);
 
     game->addObserver(observer);
 
-   
     int selectedCardIndex = -1;
     std::optional<macao::CardSuit> selectedSuit;
 
@@ -39,7 +56,7 @@ int main() {
                 window.close();
                 break;
 
-            case macao::ui::UiAction::StartGame:   
+            case macao::ui::UiAction::StartGame:
                 if (game->getPhase() == macao::GamePhase::WaitingToStart) {
                     game->startGame();
                 }

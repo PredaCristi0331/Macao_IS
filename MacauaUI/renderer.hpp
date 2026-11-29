@@ -1,11 +1,14 @@
-
 #pragma once
 
 #include <SFML/Graphics/RenderWindow.hpp>
+#include <SFML/Graphics/Font.hpp>
+#include <SFML/Graphics/Texture.hpp>
+#include <SFML/Graphics/Sprite.hpp>
 
 #include "imacao_game.hpp"
 #include "macao_observer.hpp"
 #include "card_renderer.hpp"
+#include <string>
 
 namespace macao::ui {
 
@@ -17,8 +20,15 @@ namespace macao::ui {
             const MacaoObserver& observer
         ) const;
 
+        explicit Renderer(const std::string& fontPath);
+
     private:
+        sf::Font font_;
         CardRenderer cardRenderer_;
+        sf::Texture tableTexture_;
+        bool tableLoaded_{ false };
+
+        void drawBackground(sf::RenderWindow& window) const;
 
         void drawPlayerCards(
             sf::RenderWindow& window,
@@ -37,6 +47,10 @@ namespace macao::ui {
 
         void drawButtons(sf::RenderWindow& window) const;
         void drawStartScreen(sf::RenderWindow& window) const;
+        void drawObserverStatus(
+            sf::RenderWindow& window,
+            const MacaoObserver& observer
+        ) const;
     };
 
 } // namespace macao::ui

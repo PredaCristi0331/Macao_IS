@@ -2,15 +2,49 @@
 
 #include <SFML/Graphics/Color.hpp>
 #include <SFML/Graphics/RectangleShape.hpp>
+#include <SFML/Graphics/Text.hpp>
+
+#include <stdexcept>
+#include <string>
 
 namespace macao::ui {
+
+    Renderer::Renderer(const std::string& fontPath)
+        : cardRenderer_(fontPath) {
+        if (!font_.loadFromFile(fontPath)) {
+            throw std::runtime_error(
+                "Nu s-a putut incarca fontul: " + fontPath
+            );
+        }
+
+        tableLoaded_ = tableTexture_.loadFromFile("Assets/textures/table.png");
+        if (tableLoaded_) {
+            tableTexture_.setSmooth(true);
+        }
+    }
+
+    void Renderer::drawBackground(sf::RenderWindow& window) const {
+        window.clear(sf::Color(30, 120, 70));
+
+        if (!tableLoaded_ || tableTexture_.getSize().x == 0 || tableTexture_.getSize().y == 0) {
+            return;
+        }
+
+        sf::Sprite bgSprite(tableTexture_);
+        const auto winSize = window.getSize();
+        bgSprite.setScale(
+            (static_cast<float>(winSize.x) / static_cast<float>(tableTexture_.getSize().x)) * 0.95F,
+            (static_cast<float>(winSize.y) / static_cast<float>(tableTexture_.getSize().y)) * 0.95F
+        );
+        window.draw(bgSprite);
+    }
 
     void Renderer::render(
         sf::RenderWindow& window,
         const macao::IMacaoGame& game,
         const MacaoObserver& observer
     ) const {
-        window.clear(sf::Color(30, 120, 70));
+        drawBackground(window);
 
         if (game.getPhase() == macao::GamePhase::WaitingToStart) {
             drawStartScreen(window);
@@ -22,14 +56,37 @@ namespace macao::ui {
         drawPlayerCards(window, game);
         drawBotCards(window, game.getBotCardCount());
         drawTopCard(window, game);
-
-        (void)observer;
+        drawObserverStatus(window, observer);
 
         window.display();
     }
 
+    void Renderer::drawObserverStatus(
+        sf::RenderWindow& window,
+        const MacaoObserver& observer
+    ) const {
+        std::string info = observer.message();
+        if (observer.penaltyCards() > 0) {
+            if (!info.empty()) {
+                info += " | ";
+            }
+            info += "Penalizare: +" + std::to_string(observer.penaltyCards());
+        }
+
+        if (info.empty()) {
+            return;
+        }
+
+        sf::Text statusText;
+        statusText.setFont(font_);
+        statusText.setCharacterSize(18);
+        statusText.setFillColor(sf::Color::Yellow);
+        statusText.setPosition(20.0F, 180.0F);
+        statusText.setString(info);
+        window.draw(statusText);
+    }
+
     void Renderer::drawStartScreen(sf::RenderWindow& window) const {
-        
         sf::RectangleShape playBtn({ 200.0F, 80.0F });
         playBtn.setPosition(350.0F, 250.0F);
         playBtn.setFillColor(sf::Color(40, 160, 80));

@@ -2,16 +2,36 @@
 
 namespace macao::ui {
 
+    MacaoObserver::MacaoObserver() {
+        playSoundLoaded_ = playBuffer_.loadFromFile("Assets/sounds/card_play.wav");
+        if (playSoundLoaded_) {
+            playSound_.setBuffer(playBuffer_);
+        }
+
+        drawSoundLoaded_ = drawBuffer_.loadFromFile("Assets/sounds/card_draw.wav");
+        if (drawSoundLoaded_) {
+            drawSound_.setBuffer(drawBuffer_);
+        }
+    }
+
     void MacaoObserver::onCardPlayed(
         const macao::Card&,
         bool playedByHuman
     ) {
+        if (playSoundLoaded_) {
+            playSound_.play();
+        }
+
         message_ = playedByHuman
             ? "Ai jucat o carte."
             : "Botul a jucat o carte.";
     }
 
     void MacaoObserver::onCardDrawn(bool drawnByHuman) {
+        if (drawSoundLoaded_) {
+            drawSound_.play();
+        }
+
         message_ = drawnByHuman
             ? "Ai tras o carte."
             : "Botul a tras o carte.";
