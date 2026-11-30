@@ -109,5 +109,5 @@ MacaoGame/
 ## Echipa
 
 - Preda Cristian-Andrei (Logica jocului și partea de diagrame)
-- Lupu Mario-Daniel (partea de UI)
+- Lupu Mario-Daniel (partea de UI și asset-uri)
 - Vișinoiu Darius-Gabriel (partea de teste a jocului)
