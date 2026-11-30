@@ -102,7 +102,7 @@ MacaoGame/
 │   ├── textures/
 │   ├── sounds/
 │   └── fonts/
-├── Docs/
+├── Diagrams/
 └── README.md
 ```
 
