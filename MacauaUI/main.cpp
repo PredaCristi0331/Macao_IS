@@ -49,7 +49,12 @@ int main() {
         sf::Event event{};
 
         while (window.pollEvent(event)) {
-            const auto action = inputManager.processEvent(event, selectedCardIndex);
+            const auto action = inputManager.processEvent(
+                event,
+                selectedCardIndex,
+                game->getPlayerCardCount(),
+                static_cast<int>(window.getSize().x)
+            );
 
             switch (action) {
             case macao::ui::UiAction::CloseWindow:
@@ -60,6 +65,10 @@ int main() {
                 if (game->getPhase() == macao::GamePhase::WaitingToStart) {
                     game->startGame();
                 }
+                break;
+
+            case macao::ui::UiAction::SelectCard:
+                // Cartea e selectată; click-ul nu o joacă încă.
                 break;
 
             case macao::ui::UiAction::SelectHearts:
@@ -79,9 +88,18 @@ int main() {
                 break;
 
             case macao::ui::UiAction::PlaySelectedCard:
-                if (selectedCardIndex >= 0) {
-                    game->playCard(selectedCardIndex, selectedSuit);
-                    selectedSuit.reset();
+                if (selectedCardIndex >= 0 &&
+                    selectedCardIndex < game->getPlayerCardCount()) {
+                    const macao::Card selectedCard =
+                        game->getPlayerCard(selectedCardIndex);
+
+                    if (selectedCard.rank != macao::CardRank::Ace ||
+                        selectedSuit.has_value()) {
+                        if (game->playCard(selectedCardIndex, selectedSuit)) {
+                            selectedCardIndex = -1;
+                            selectedSuit.reset();
+                        }
+                    }
                 }
                 break;
 

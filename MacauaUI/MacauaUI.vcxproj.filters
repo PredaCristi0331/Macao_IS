@@ -16,9 +16,6 @@
     <Filter Include="Assets">
       <UniqueIdentifier>{28b80635-1a06-458f-b35f-201b2d4083f4}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Assets\cards">
-      <UniqueIdentifier>{b936f01d-6a65-47bf-ae64-b5d788fe22c0}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Assets\fonts">
       <UniqueIdentifier>{60d77b6d-bcad-45a0-b802-dede4b562721}</UniqueIdentifier>
     </Filter>
@@ -48,6 +45,12 @@
     </Filter>
     <Filter Include="Source Files\macao\observers">
       <UniqueIdentifier>{e543c714-96cd-4b78-818a-f54d4ba0a6c1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Assets\textures">
+      <UniqueIdentifier>{2d3d5cd3-b3c7-42bc-8a77-915abd3aded3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Assets\textures\cards">
+      <UniqueIdentifier>{d43406b4-16a5-4ca8-a837-ccf43c3d20a0}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -101,11 +104,11 @@
     <ClCompile Include="macao_renderer.cpp">
       <Filter>Source Files\macao\rendering</Filter>
     </ClCompile>
-    <ClCompile Include="card_text.cpp">
-      <Filter>Source Files\macao\rendering</Filter>
-    </ClCompile>
     <ClCompile Include="macao_observer.cpp">
       <Filter>Source Files\macao\observers</Filter>
+    </ClCompile>
+    <ClCompile Include="card_text.cpp">
+      <Filter>Source Files\macao\rendering</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -120,6 +123,168 @@
     <Image Include="MacauaUI.ico">
       <Filter>Resource Files</Filter>
     </Image>
+    <Image Include="Assets\textures\cards\clubs_2.png">
+      <Filter>Assets\textures\cards</Filter>
+    </Image>
+    <Image Include="Assets\textures\cards\clubs_3.png">
+      <Filter>Assets\textures\cards</Filter>
+    </Image>
+    <Image Include="Assets\textures\cards\clubs_4.png">
+      <Filter>Assets\textures\cards</Filter>
+    </Image>
+    <Image Include="Assets\textures\cards\clubs_5.png">
+      <Filter>Assets\textures\cards</Filter>
+    </Image>
+    <Image Include="Assets\textures\cards\clubs_6.png">
+      <Filter>Assets\textures\cards</Filter>
+    </Image>
+    <Image Include="Assets\textures\cards\clubs_7.png">
+      <Filter>Assets\textures\cards</Filter>
+    </Image>
+    <Image Include="Assets\textures\cards\clubs_8.png">
+      <Filter>Assets\textures\cards</Filter>
+    </Image>
+    <Image Include="Assets\textures\cards\clubs_9.png">
+      <Filter>Assets\textures\cards</Filter>
+    </Image>
+    <Image Include="Assets\textures\cards\clubs_10.png">
+      <Filter>Assets\textures\cards</Filter>
+    </Image>
+    <Image Include="Assets\textures\cards\clubs_a.png">
+      <Filter>Assets\textures\cards</Filter>
+    </Image>
+    <Image Include="Assets\textures\cards\clubs_j.png">
+      <Filter>Assets\textures\cards</Filter>
+    </Image>
+    <Image Include="Assets\textures\cards\clubs_k.png">
+      <Filter>Assets\textures\cards</Filter>
+    </Image>
+    <Image Include="Assets\textures\cards\clubs_q.png">
+      <Filter>Assets\textures\cards</Filter>
+    </Image>
+    <Image Include="Assets\textures\cards\diamonds_2.png">
+      <Filter>Assets\textures\cards</Filter>
+    </Image>
+    <Image Include="Assets\textures\cards\diamonds_3.png">
+      <Filter>Assets\textures\cards</Filter>
+    </Image>
+    <Image Include="Assets\textures\cards\diamonds_4.png">
+      <Filter>Assets\textures\cards</Filter>
+    </Image>
+    <Image Include="Assets\textures\cards\diamonds_5.png">
+      <Filter>Assets\textures\cards</Filter>
+    </Image>
+    <Image Include="Assets\textures\cards\diamonds_6.png">
+      <Filter>Assets\textures\cards</Filter>
+    </Image>
+    <Image Include="Assets\textures\cards\diamonds_7.png">
+      <Filter>Assets\textures\cards</Filter>
+    </Image>
+    <Image Include="Assets\textures\cards\diamonds_8.png">
+      <Filter>Assets\textures\cards</Filter>
+    </Image>
+    <Image Include="Assets\textures\cards\diamonds_9.png">
+      <Filter>Assets\textures\cards</Filter>
+    </Image>
+    <Image Include="Assets\textures\cards\diamonds_10.png">
+      <Filter>Assets\textures\cards</Filter>
+    </Image>
+    <Image Include="Assets\textures\cards\diamonds_a.png">
+      <Filter>Assets\textures\cards</Filter>
+    </Image>
+    <Image Include="Assets\textures\cards\diamonds_j.png">
+      <Filter>Assets\textures\cards</Filter>
+    </Image>
+    <Image Include="Assets\textures\cards\diamonds_k.png">
+      <Filter>Assets\textures\cards</Filter>
+    </Image>
+    <Image Include="Assets\textures\cards\diamonds_q.png">
+      <Filter>Assets\textures\cards</Filter>
+    </Image>
+    <Image Include="Assets\textures\cards\hearts_2.png">
+      <Filter>Assets\textures\cards</Filter>
+    </Image>
+    <Image Include="Assets\textures\cards\hearts_3.png">
+      <Filter>Assets\textures\cards</Filter>
+    </Image>
+    <Image Include="Assets\textures\cards\hearts_4.png">
+      <Filter>Assets\textures\cards</Filter>
+    </Image>
+    <Image Include="Assets\textures\cards\hearts_5.png">
+      <Filter>Assets\textures\cards</Filter>
+    </Image>
+    <Image Include="Assets\textures\cards\hearts_6.png">
+      <Filter>Assets\textures\cards</Filter>
+    </Image>
+    <Image Include="Assets\textures\cards\hearts_7.png">
+      <Filter>Assets\textures\cards</Filter>
+    </Image>
+    <Image Include="Assets\textures\cards\hearts_8.png">
+      <Filter>Assets\textures\cards</Filter>
+    </Image>
+    <Image Include="Assets\textures\cards\hearts_9.png">
+      <Filter>Assets\textures\cards</Filter>
+    </Image>
+    <Image Include="Assets\textures\cards\hearts_10.png">
+      <Filter>Assets\textures\cards</Filter>
+    </Image>
+    <Image Include="Assets\textures\cards\hearts_a.png">
+      <Filter>Assets\textures\cards</Filter>
+    </Image>
+    <Image Include="Assets\textures\cards\hearts_j.png">
+      <Filter>Assets\textures\cards</Filter>
+    </Image>
+    <Image Include="Assets\textures\cards\hearts_k.png">
+      <Filter>Assets\textures\cards</Filter>
+    </Image>
+    <Image Include="Assets\textures\cards\hearts_q.png">
+      <Filter>Assets\textures\cards</Filter>
+    </Image>
+    <Image Include="Assets\textures\cards\spades_2.png">
+      <Filter>Assets\textures\cards</Filter>
+    </Image>
+    <Image Include="Assets\textures\cards\spades_3.png">
+      <Filter>Assets\textures\cards</Filter>
+    </Image>
+    <Image Include="Assets\textures\cards\spades_4.png">
+      <Filter>Assets\textures\cards</Filter>
+    </Image>
+    <Image Include="Assets\textures\cards\spades_5.png">
+      <Filter>Assets\textures\cards</Filter>
+    </Image>
+    <Image Include="Assets\textures\cards\spades_6.png">
+      <Filter>Assets\textures\cards</Filter>
+    </Image>
+    <Image Include="Assets\textures\cards\spades_7.png">
+      <Filter>Assets\textures\cards</Filter>
+    </Image>
+    <Image Include="Assets\textures\cards\spades_8.png">
+      <Filter>Assets\textures\cards</Filter>
+    </Image>
+    <Image Include="Assets\textures\cards\spades_9.png">
+      <Filter>Assets\textures\cards</Filter>
+    </Image>
+    <Image Include="Assets\textures\cards\spades_10.png">
+      <Filter>Assets\textures\cards</Filter>
+    </Image>
+    <Image Include="Assets\textures\cards\spades_a.png">
+      <Filter>Assets\textures\cards</Filter>
+    </Image>
+    <Image Include="Assets\textures\cards\spades_j.png">
+      <Filter>Assets\textures\cards</Filter>
+    </Image>
+    <Image Include="Assets\textures\cards\spades_k.png">
+      <Filter>Assets\textures\cards</Filter>
+    </Image>
+    <Image Include="Assets\textures\cards\spades_q.png">
+      <Filter>Assets\textures\cards</Filter>
+    </Image>
+    <Image Include="Assets\textures\card_back.png">
+      <Filter>Assets\textures</Filter>
+    </Image>
+    <Image Include="Assets\textures\table.png">
+      <Filter>Assets\textures</Filter>
+    </Image>
   </ItemGroup>
   <ItemGroup>
     <Font Include="..\..\..\..\..\Windows\Fonts\arial.ttf">
@@ -128,5 +293,13 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Media Include="Assets\sounds\card_draw.wav">
+      <Filter>Assets\sounds</Filter>
+    </Media>
+    <Media Include="Assets\sounds\card_play.wav">
+      <Filter>Assets\sounds</Filter>
+    </Media>
   </ItemGroup>
 </Project>

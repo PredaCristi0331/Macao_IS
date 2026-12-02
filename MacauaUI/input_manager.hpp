@@ -6,7 +6,8 @@ namespace macao::ui {
 
     enum class UiAction {
         None,
-		StartGame,
+        StartGame,
+        SelectCard,
         PlaySelectedCard,
         DrawCard,
         CallMacao,
@@ -21,7 +22,9 @@ namespace macao::ui {
     public:
         UiAction processEvent(
             const sf::Event& event,
-            int& selectedCardIndex
+            int& selectedCardIndex,
+            int playerCardCount,
+            int windowWidth
         ) const noexcept;
     };
 

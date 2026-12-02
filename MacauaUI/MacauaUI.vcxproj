@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
-  <Import Project="..\packages\SFML-cpp.2.5.1\build\native\SFML-cpp.props" Condition="Exists('..\packages\SFML-cpp.2.5.1\build\native\SFML-cpp.props')" />
-  <Import Project="..\packages\SFML-cpp.redist.2.5.1.1\build\native\SFML-cpp.redist.props" Condition="Exists('..\packages\SFML-cpp.redist.2.5.1.1\build\native\SFML-cpp.redist.props')" />
   <ItemGroup Label="ProjectConfigurations">
     <ProjectConfiguration Include="Debug|Win32">
       <Configuration>Debug</Configuration>
@@ -79,12 +77,12 @@
       <PreprocessorDefinitions>WIN32;_DEBUG;_WINDOWS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
+      <AdditionalIncludeDirectories>$(SolutionDir)MacauaLogic;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalDependencies>sfml-graphics-d.lib;sfml-window-d.lib;sfml-system-d.lib;%(AdditionalDependencies)</AdditionalDependencies>
-      <AdditionalLibraryDirectories>$(VcpkgRoot)\installed\x64-windows\debug\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <EntryPointSymbol>mainCRTStartup</EntryPointSymbol>
     </Link>
     <Manifest>
       <EnableSegmentHeap>true</EnableSegmentHeap>
@@ -99,13 +97,12 @@
       <PreprocessorDefinitions>WIN32;NDEBUG;_WINDOWS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
-      <AdditionalIncludeDirectories>;$(VcpkgRoot)\installed\x64-windows\include</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)MacauaLogic;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalDependencies>sfml-graphics.lib;sfml-window.lib;sfml-system.lib;%(AdditionalDependencies)</AdditionalDependencies>
-      <AdditionalLibraryDirectories>%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <EntryPointSymbol>mainCRTStartup</EntryPointSymbol>
     </Link>
     <Manifest>
       <EnableSegmentHeap>true</EnableSegmentHeap>
@@ -123,8 +120,9 @@
     <Link>
       <SubSystem>Windows</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalDependencies>sfml-graphics-s-d.lib;sfml-window-s-d.lib;sfml-system-s-d.lib;opengl32.lib;freetype.lib;winmm.lib;gdi32.lib;%(AdditionalDependencies)</AdditionalDependencies>
-      <AdditionalLibraryDirectories>C:\Users\Cristian\source\repos\Macaua_1\packages\SFML-cpp.2.5.1\build\native\lib\x64\Debug;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>sfml-graphics-d.lib;sfml-window-d.lib;sfml-system-d.lib;sfml-audio-d.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>$(SolutionDir)packages\sfml-system.2.4.2.0\build\native\lib\x64\v140\Debug\dynamic;$(SolutionDir)packages\sfml-window.2.4.2.0\build\native\lib\x64\v140\Debug\dynamic;$(SolutionDir)packages\sfml-graphics.2.4.2.0\build\native\lib\x64\v140\Debug\dynamic;$(SolutionDir)packages\sfml-audio.2.4.2.0\build\native\lib\x64\v140\Debug\dynamic;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <EntryPointSymbol>mainCRTStartup</EntryPointSymbol>
     </Link>
     <Manifest>
       <EnableSegmentHeap>true</EnableSegmentHeap>
@@ -133,8 +131,9 @@
       <UseLibraryDependencyInputs>true</UseLibraryDependencyInputs>
     </ProjectReference>
     <PostBuildEvent>
-      <Command>
-      </Command>
+      <Command>xcopy /Y /D "$(SolutionDir)packages\sfml-graphics.redist.2.4.2.0\build\native\bin\x64\v140\Debug\dynamic\*.dll" "$(OutDir)"
+xcopy /Y /D "$(SolutionDir)packages\sfml-window.redist.2.4.2.0\build\native\bin\x64\v140\Debug\dynamic\*.dll" "$(OutDir)"
+xcopy /Y /D "$(SolutionDir)packages\sfml-system.redist.2.4.2.0\build\native\bin\x64\v140\Debug\dynamic\*.dll" "$(OutDir)"</Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
@@ -146,13 +145,12 @@
       <PreprocessorDefinitions>NDEBUG;_WINDOWS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
-      <AdditionalIncludeDirectories>$(SolutionDir)MacauaLogic;%(AdditionalIncludeDirectories);$(VcpkgRoot)\installed\x64-windows\include</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)MacauaLogic;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalDependencies>sfml-graphics.lib;sfml-window.lib;sfml-system.lib;%(AdditionalDependencies)</AdditionalDependencies>
-      <AdditionalLibraryDirectories>%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <EntryPointSymbol>mainCRTStartup</EntryPointSymbol>
     </Link>
     <Manifest>
       <EnableSegmentHeap>true</EnableSegmentHeap>
@@ -176,14 +174,78 @@
     <ClCompile Include="input_manager.cpp" />
     <ClCompile Include="macao_observer.cpp" />
     <ClCompile Include="macao_renderer.cpp" />
-    <ClCompile Include="MacauaUI.cpp" />
-    <ClCompile Include="main.cpp" />
+    <ClCompile Include="MacauaUI.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="main.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">false</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">false</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</ExcludedFromBuild>
+    </ClCompile>
     <ClCompile Include="renderer.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="MacauaUI.rc" />
   </ItemGroup>
   <ItemGroup>
+    <Image Include="Assets\textures\cards\clubs_10.png" />
+    <Image Include="Assets\textures\cards\clubs_2.png" />
+    <Image Include="Assets\textures\cards\clubs_3.png" />
+    <Image Include="Assets\textures\cards\clubs_4.png" />
+    <Image Include="Assets\textures\cards\clubs_5.png" />
+    <Image Include="Assets\textures\cards\clubs_6.png" />
+    <Image Include="Assets\textures\cards\clubs_7.png" />
+    <Image Include="Assets\textures\cards\clubs_8.png" />
+    <Image Include="Assets\textures\cards\clubs_9.png" />
+    <Image Include="Assets\textures\cards\clubs_a.png" />
+    <Image Include="Assets\textures\cards\clubs_j.png" />
+    <Image Include="Assets\textures\cards\clubs_k.png" />
+    <Image Include="Assets\textures\cards\clubs_q.png" />
+    <Image Include="Assets\textures\cards\diamonds_10.png" />
+    <Image Include="Assets\textures\cards\diamonds_2.png" />
+    <Image Include="Assets\textures\cards\diamonds_3.png" />
+    <Image Include="Assets\textures\cards\diamonds_4.png" />
+    <Image Include="Assets\textures\cards\diamonds_5.png" />
+    <Image Include="Assets\textures\cards\diamonds_6.png" />
+    <Image Include="Assets\textures\cards\diamonds_7.png" />
+    <Image Include="Assets\textures\cards\diamonds_8.png" />
+    <Image Include="Assets\textures\cards\diamonds_9.png" />
+    <Image Include="Assets\textures\cards\diamonds_a.png" />
+    <Image Include="Assets\textures\cards\diamonds_j.png" />
+    <Image Include="Assets\textures\cards\diamonds_k.png" />
+    <Image Include="Assets\textures\cards\diamonds_q.png" />
+    <Image Include="Assets\textures\cards\hearts_10.png" />
+    <Image Include="Assets\textures\cards\hearts_2.png" />
+    <Image Include="Assets\textures\cards\hearts_3.png" />
+    <Image Include="Assets\textures\cards\hearts_4.png" />
+    <Image Include="Assets\textures\cards\hearts_5.png" />
+    <Image Include="Assets\textures\cards\hearts_6.png" />
+    <Image Include="Assets\textures\cards\hearts_7.png" />
+    <Image Include="Assets\textures\cards\hearts_8.png" />
+    <Image Include="Assets\textures\cards\hearts_9.png" />
+    <Image Include="Assets\textures\cards\hearts_a.png" />
+    <Image Include="Assets\textures\cards\hearts_j.png" />
+    <Image Include="Assets\textures\cards\hearts_k.png" />
+    <Image Include="Assets\textures\cards\hearts_q.png" />
+    <Image Include="Assets\textures\cards\spades_10.png" />
+    <Image Include="Assets\textures\cards\spades_2.png" />
+    <Image Include="Assets\textures\cards\spades_3.png" />
+    <Image Include="Assets\textures\cards\spades_4.png" />
+    <Image Include="Assets\textures\cards\spades_5.png" />
+    <Image Include="Assets\textures\cards\spades_6.png" />
+    <Image Include="Assets\textures\cards\spades_7.png" />
+    <Image Include="Assets\textures\cards\spades_8.png" />
+    <Image Include="Assets\textures\cards\spades_9.png" />
+    <Image Include="Assets\textures\cards\spades_a.png" />
+    <Image Include="Assets\textures\cards\spades_j.png" />
+    <Image Include="Assets\textures\cards\spades_k.png" />
+    <Image Include="Assets\textures\cards\spades_q.png" />
+    <Image Include="Assets\textures\card_back.png" />
+    <Image Include="Assets\textures\table.png" />
     <Image Include="MacauaUI.ico" />
     <Image Include="small.ico" />
   </ItemGroup>
@@ -198,13 +260,32 @@
   <ItemGroup>
     <None Include="packages.config" />
   </ItemGroup>
+  <ItemGroup>
+    <Media Include="Assets\sounds\card_draw.wav" />
+    <Media Include="Assets\sounds\card_play.wav" />
+  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
-  <ImportGroup Label="ExtensionTargets" />
+  <ImportGroup Label="ExtensionTargets">
+    <Import Project="..\packages\sfml-graphics.redist.2.4.2.0\build\native\sfml-graphics.redist.targets" Condition="Exists('..\packages\sfml-graphics.redist.2.4.2.0\build\native\sfml-graphics.redist.targets')" />
+    <Import Project="..\packages\sfml-system.redist.2.4.2.0\build\native\sfml-system.redist.targets" Condition="Exists('..\packages\sfml-system.redist.2.4.2.0\build\native\sfml-system.redist.targets')" />
+    <Import Project="..\packages\sfml-system.2.4.2.0\build\native\sfml-system.targets" Condition="Exists('..\packages\sfml-system.2.4.2.0\build\native\sfml-system.targets')" />
+    <Import Project="..\packages\sfml-window.redist.2.4.2.0\build\native\sfml-window.redist.targets" Condition="Exists('..\packages\sfml-window.redist.2.4.2.0\build\native\sfml-window.redist.targets')" />
+    <Import Project="..\packages\sfml-window.2.4.2.0\build\native\sfml-window.targets" Condition="Exists('..\packages\sfml-window.2.4.2.0\build\native\sfml-window.targets')" />
+    <Import Project="..\packages\sfml-graphics.2.4.2.0\build\native\sfml-graphics.targets" Condition="Exists('..\packages\sfml-graphics.2.4.2.0\build\native\sfml-graphics.targets')" />
+    <Import Project="..\packages\sfml-audio.redist.2.4.2.0\build\native\sfml-audio.redist.targets" Condition="Exists('..\packages\sfml-audio.redist.2.4.2.0\build\native\sfml-audio.redist.targets')" />
+    <Import Project="..\packages\sfml-audio.2.4.2.0\build\native\sfml-audio.targets" Condition="Exists('..\packages\sfml-audio.2.4.2.0\build\native\sfml-audio.targets')" />
+  </ImportGroup>
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
     <PropertyGroup>
       <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
     </PropertyGroup>
-    <Error Condition="!Exists('..\packages\SFML-cpp.redist.2.5.1.1\build\native\SFML-cpp.redist.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\SFML-cpp.redist.2.5.1.1\build\native\SFML-cpp.redist.props'))" />
-    <Error Condition="!Exists('..\packages\SFML-cpp.2.5.1\build\native\SFML-cpp.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\SFML-cpp.2.5.1\build\native\SFML-cpp.props'))" />
+    <Error Condition="!Exists('..\packages\sfml-graphics.redist.2.4.2.0\build\native\sfml-graphics.redist.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\sfml-graphics.redist.2.4.2.0\build\native\sfml-graphics.redist.targets'))" />
+    <Error Condition="!Exists('..\packages\sfml-system.redist.2.4.2.0\build\native\sfml-system.redist.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\sfml-system.redist.2.4.2.0\build\native\sfml-system.redist.targets'))" />
+    <Error Condition="!Exists('..\packages\sfml-system.2.4.2.0\build\native\sfml-system.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\sfml-system.2.4.2.0\build\native\sfml-system.targets'))" />
+    <Error Condition="!Exists('..\packages\sfml-window.redist.2.4.2.0\build\native\sfml-window.redist.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\sfml-window.redist.2.4.2.0\build\native\sfml-window.redist.targets'))" />
+    <Error Condition="!Exists('..\packages\sfml-window.2.4.2.0\build\native\sfml-window.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\sfml-window.2.4.2.0\build\native\sfml-window.targets'))" />
+    <Error Condition="!Exists('..\packages\sfml-graphics.2.4.2.0\build\native\sfml-graphics.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\sfml-graphics.2.4.2.0\build\native\sfml-graphics.targets'))" />
+    <Error Condition="!Exists('..\packages\sfml-audio.redist.2.4.2.0\build\native\sfml-audio.redist.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\sfml-audio.redist.2.4.2.0\build\native\sfml-audio.redist.targets'))" />
+    <Error Condition="!Exists('..\packages\sfml-audio.2.4.2.0\build\native\sfml-audio.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\sfml-audio.2.4.2.0\build\native\sfml-audio.targets'))" />
   </Target>
 </Project>

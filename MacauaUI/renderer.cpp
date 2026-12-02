@@ -4,6 +4,7 @@
 #include <SFML/Graphics/RectangleShape.hpp>
 #include <SFML/Graphics/Text.hpp>
 
+#include <algorithm>
 #include <stdexcept>
 #include <string>
 
@@ -94,19 +95,46 @@ namespace macao::ui {
         playBtn.setOutlineColor(sf::Color::White);
 
         window.draw(playBtn);
+
+        sf::Text startText;
+        startText.setFont(font_);
+        startText.setString("START");
+        startText.setCharacterSize(28);
+        startText.setFillColor(sf::Color::White);
+        startText.setPosition(405.0F, 270.0F);
+        window.draw(startText);
     }
 
     void Renderer::drawPlayerCards(
         sf::RenderWindow& window,
         const macao::IMacaoGame& game
     ) const {
-        for (int index = 0;
-            index < game.getPlayerCardCount();
-            ++index) {
+        constexpr float cardWidth = 80.0F;
+        constexpr float margin = 20.0F;
+        constexpr float maxSpacing = 95.0F;
+
+        const int count = game.getPlayerCardCount();
+        const float windowWidth =
+            static_cast<float>(window.getSize().x);
+
+        float spacing = 0.0F;
+        if (count > 1) {
+            const float availableSpacing =
+                (windowWidth - 2.0F * margin - cardWidth) /
+                static_cast<float>(count - 1);
+
+            spacing = std::max(0.0F, std::min(maxSpacing, availableSpacing));
+        }
+
+        const float totalWidth =
+            cardWidth + static_cast<float>(count - 1) * spacing;
+        const float startX = std::max(0.0F, (windowWidth - totalWidth) / 2.0F);
+
+        for (int index = 0; index < count; ++index) {
             cardRenderer_.drawCard(
                 window,
                 game.getPlayerCard(index),
-                20.0F + static_cast<float>(index * 95),
+                startX + static_cast<float>(index) * spacing,
                 420.0F
             );
         }
@@ -125,8 +153,8 @@ namespace macao::ui {
             cardRenderer_.drawCard(
                 window,
                 hiddenCard,
-                20.0F + static_cast<float>(index * 70),
-                40.0F,
+                20.0F + static_cast<float>(index * 55),
+                80.0F,
                 true
             );
         }
@@ -145,34 +173,43 @@ namespace macao::ui {
     }
 
     void Renderer::drawButtons(sf::RenderWindow& window) const {
-        // 1. Buton Trage (Albastru)
-        sf::RectangleShape drawBtn({ 130.0F, 50.0F });
-        drawBtn.setPosition(20.0F, 20.0F);
-        drawBtn.setFillColor(sf::Color(70, 70, 170));
-        window.draw(drawBtn);
+        const auto drawButton = [this, &window](
+            float x,
+            float y,
+            float width,
+            const std::string& label,
+            sf::Color color
+            ) {
+                sf::RectangleShape button({ width, 42.0F });
+                button.setPosition(x, y);
+                button.setFillColor(color);
+                button.setOutlineColor(sf::Color::White);
+                button.setOutlineThickness(1.0F);
+                window.draw(button);
 
-        // 2. Buton Macao (Roșu)
-        sf::RectangleShape macaoBtn({ 130.0F, 50.0F });
-        macaoBtn.setPosition(170.0F, 20.0F);
-        macaoBtn.setFillColor(sf::Color(170, 70, 70));
-        window.draw(macaoBtn);
+                sf::Text text;
+                text.setFont(font_);
+                text.setString(label);
+                text.setCharacterSize(14);
+                text.setFillColor(sf::Color::White);
 
-        // 3. Butoane Schimbare Semn pentru As (CUPĂ, ROMB, TREFLĂ, PIKĂ)
-        const sf::Color suitColors[4] = {
-            sf::Color(220, 20, 60),   // Hearts (Roșu aprins)
-            sf::Color(255, 140, 0),  // Diamonds (Portocaliu)
-            sf::Color(20, 20, 20),   // Clubs (Negru)
-            sf::Color(80, 80, 80)    // Spades (Gri închis)
-        };
+                const sf::FloatRect bounds = text.getLocalBounds();
+                text.setPosition(
+                    x + (width - bounds.width) / 2.0F - bounds.left,
+                    y + (42.0F - bounds.height) / 2.0F - bounds.top
+                );
 
-        const float suitPositionsX[4] = { 320.0F, 430.0F, 540.0F, 650.0F };
+                window.draw(text);
+            };
 
-        for (int i = 0; i < 4; ++i) {
-            sf::RectangleShape suitBtn({ 100.0F, 50.0F });
-            suitBtn.setPosition(suitPositionsX[i], 20.0F);
-            suitBtn.setFillColor(suitColors[i]);
-            window.draw(suitBtn);
-        }
+        drawButton(20.0F, 15.0F, 110.0F, "JOACA", sf::Color(50, 90, 180));
+        drawButton(140.0F, 15.0F, 110.0F, "TRAGE", sf::Color(50, 90, 180));
+        drawButton(260.0F, 15.0F, 110.0F, "MACAO", sf::Color(170, 70, 70));
+
+        drawButton(390.0F, 15.0F, 100.0F, "INIMA", sf::Color(190, 40, 50));
+        drawButton(500.0F, 15.0F, 100.0F, "ROMB", sf::Color(220, 110, 20));
+        drawButton(610.0F, 15.0F, 100.0F, "TREFLA", sf::Color(20, 20, 20));
+        drawButton(720.0F, 15.0F, 100.0F, "PICA", sf::Color(80, 80, 80));
     }
 
 } // namespace macao::ui
