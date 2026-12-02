@@ -11,20 +11,16 @@ namespace macao {
         int activePenalty,
         std::optional<CardSuit> requestedSuit
     ) noexcept {
-        if (!PenaltyRules::canCounterPenalty(
-            card,
-            activePenalty)) {
-            return false;
-        }
-
-        if (requestedSuit.has_value() &&
-            card.rank != CardRank::Ace &&
-            card.suit != requestedSuit.value()) {
+        if (!PenaltyRules::canCounterPenalty(card, activePenalty)) {
             return false;
         }
 
         if (card.rank == CardRank::Ace) {
             return true;
+        }
+
+        if (requestedSuit.has_value()) {
+            return card.suit == requestedSuit.value();
         }
 
         return card.suit == topCard.suit ||
