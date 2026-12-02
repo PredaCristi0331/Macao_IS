@@ -82,6 +82,7 @@ int main() {
                 if (selectedCardIndex >= 0) {
                     game->playCard(selectedCardIndex, selectedSuit);
                     selectedSuit.reset();
+                    selectedCardIndex = -1;
                 }
                 break;
 

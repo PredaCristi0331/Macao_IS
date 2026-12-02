@@ -32,21 +32,18 @@ namespace macao::ui {
             return UiAction::CallMacao;
         }
 
-        if (x >= 320 && x <= 420 && y >= 20 && y <= 70) {
+        
+        if (x >= 23 && x < 153 && y >= 11 && y < 61)
             return UiAction::SelectHearts;
-        }
 
-        if (x >= 430 && x <= 530 && y >= 20 && y <= 70) {
+        if (x >= 153 && x < 283 && y >= 11 && y < 61)
             return UiAction::SelectDiamonds;
-        }
 
-        if (x >= 540 && x <= 640 && y >= 20 && y <= 70) {
+        if (x >= 303 && x < 413 && y >= 11 && y < 61)
             return UiAction::SelectClubs;
-        }
 
-        if (x >= 650 && x <= 750 && y >= 20 && y <= 70) {
+        if (x >= 413 && x < 523 && y >= 11 && y < 61)
             return UiAction::SelectSpades;
-        }
 
         
         if (x >= 350 && x <= 550 && y >= 250 && y <= 330) {

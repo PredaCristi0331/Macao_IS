@@ -57,7 +57,7 @@ namespace macao {
             card,
             topCard,
             penaltyCards_,
-            requestedSuit)) {
+            requestedSuit_)) {
             return false;
         }
 
@@ -74,7 +74,15 @@ namespace macao {
         penaltyCards_ =
             PenaltyRules::addPenalty(penaltyCards_, card);
 
+        if (penaltyCards_ > 0) {
+            notifyPenalty();
+        }
+
+        skipNextTurn_ = SpecialCardRules::isSkipCard(card);
+
         notifyCardPlayed(card, true);
+
+
 
         if (playerHand_.size() == 0) {
             notifyGameOver(true);
@@ -108,7 +116,7 @@ namespace macao {
         bool drewAtLeastOneCard = false;
 
         for (int index = 0; index < cardsToDraw; ++index) {
-            const auto card = deck_.draw();
+            const auto card = drawCardFromDeck();
 
             if (!card.has_value()) {
                 break;
@@ -123,9 +131,12 @@ namespace macao {
             return false;
         }
 
-        penaltyCards_ = 0;
+        if (penaltyCards_ > 0) {
+            penaltyCards_ = 0;
+            notifyPenalty();
+        }
+
         finishHumanTurn();
-        return true;
     }
 
     bool MacaoGame::callMacao() {
@@ -149,36 +160,64 @@ namespace macao {
     }
 
     void MacaoGame::finishHumanTurn() {
+        if (skipNextTurn_) {
+            skipNextTurn_ = false;
+            phase_ = GamePhase::PlayerTurn;
+            notifyTurnChanged();
+            return;
+        }
+
         phase_ = GamePhase::BotTurn;
         notifyTurnChanged();
         executeBotTurn();
     }
 
     void MacaoGame::executeBotTurn() {
-        if (playBotCard()) {
-            if (botHand_.size() == 0) {
-                notifyGameOver(false);
+        phase_ = GamePhase::BotTurn;
+
+        while (phase_ == GamePhase::BotTurn) {
+            const bool playedCard = playBotCard();
+
+            if (playedCard && botHand_.size() == 0) {
                 phase_ = GamePhase::GameOver;
+                notifyGameOver(false);
                 return;
             }
-        }
-        else {
-            const int cardsToDraw = penaltyCards_ > 0
-                ? penaltyCards_
-                : 1;
 
-            for (int index = 0; index < cardsToDraw; ++index) {
-                if (const auto card = deck_.draw()) {
-                    botHand_.add(*card);
-                    notifyCardDrawn(false);
+            if (!playedCard) {
+                const int cardsToDraw = penaltyCards_ > 0
+                    ? penaltyCards_
+                    : 1;
+
+                for (int index = 0; index < cardsToDraw; ++index) {
+                    if (const auto card = drawCardFromDeck()) {
+                        botHand_.add(*card);
+                        notifyCardDrawn(false);
+                    }
+                    else {
+                        break;
+                    }
                 }
+
+                if (penaltyCards_ > 0) {
+                    penaltyCards_ = 0;
+                    notifyPenalty();
+                }
+
+                phase_ = GamePhase::PlayerTurn;
+                notifyTurnChanged();
+                return;
             }
 
-            penaltyCards_ = 0;
-        }
+            if (skipNextTurn_) {
+                skipNextTurn_ = false;
+                notifyTurnChanged();
+                continue;
+            }
 
-        phase_ = GamePhase::PlayerTurn;
-        notifyTurnChanged();
+            phase_ = GamePhase::PlayerTurn;
+            notifyTurnChanged();
+        }
     }
 
     bool MacaoGame::playBotCard() {
@@ -206,7 +245,7 @@ namespace macao {
                 penaltyCards_,
                 card
             );
-
+        skipNextTurn_ = SpecialCardRules::isSkipCard(card);
         if (penaltyCards_ > 0) {
             notifyPenalty();
         }
