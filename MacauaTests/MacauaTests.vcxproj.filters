@@ -1,0 +1,78 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Mocks">
+      <UniqueIdentifier>{2a1b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Tests">
+      <UniqueIdentifier>{3b2c4d5e-6f7a-4b8c-9d0e-1f2a3b4c5d6e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UITests">
+      <UniqueIdentifier>{4c3d5e6f-7a8b-4c9d-0e1f-2a3b4c5d6e7f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UISources">
+      <UniqueIdentifier>{5d4e6f7a-8b9c-4d0e-1f2a-3b4c5d6e7f80}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Mocks\mock_macao_observer.hpp">
+      <Filter>Mocks</Filter>
+    </ClInclude>
+    <ClInclude Include="pch.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="main.cpp" />
+    <ClCompile Include="pch.cpp" />
+    <ClCompile Include="Tests\deck_tests.cpp">
+      <Filter>Tests</Filter>
+    </ClCompile>
+    <ClCompile Include="Tests\discard_pile_tests.cpp">
+      <Filter>Tests</Filter>
+    </ClCompile>
+    <ClCompile Include="Tests\hand_tests.cpp">
+      <Filter>Tests</Filter>
+    </ClCompile>
+    <ClCompile Include="Tests\card_rules_tests.cpp">
+      <Filter>Tests</Filter>
+    </ClCompile>
+    <ClCompile Include="Tests\special_card_rules_tests.cpp">
+      <Filter>Tests</Filter>
+    </ClCompile>
+    <ClCompile Include="Tests\penalty_rules_tests.cpp">
+      <Filter>Tests</Filter>
+    </ClCompile>
+    <ClCompile Include="Tests\bot_strategy_tests.cpp">
+      <Filter>Tests</Filter>
+    </ClCompile>
+    <ClCompile Include="Tests\macao_game_tests.cpp">
+      <Filter>Tests</Filter>
+    </ClCompile>
+    <ClCompile Include="Tests\observer_tests.cpp">
+      <Filter>Tests</Filter>
+    </ClCompile>
+    <ClCompile Include="Tests\complex_scenarios_tests.cpp">
+      <Filter>Tests</Filter>
+    </ClCompile>
+    <ClCompile Include="UITests\card_text_tests.cpp">
+      <Filter>UITests</Filter>
+    </ClCompile>
+    <ClCompile Include="UITests\input_manager_tests.cpp">
+      <Filter>UITests</Filter>
+    </ClCompile>
+    <ClCompile Include="UITests\ui_observer_tests.cpp">
+      <Filter>UITests</Filter>
+    </ClCompile>
+    <ClCompile Include="..\MacauaUI\card_text.cpp">
+      <Filter>UISources</Filter>
+    </ClCompile>
+    <ClCompile Include="..\MacauaUI\input_manager.cpp">
+      <Filter>UISources</Filter>
+    </ClCompile>
+    <ClCompile Include="..\MacauaUI\macao_observer.cpp">
+      <Filter>UISources</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
+  </ItemGroup>
+</Project>
