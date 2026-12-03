@@ -29,7 +29,7 @@ namespace macao::ui {
 
     void MacaoObserver::onCardDrawn(bool drawnByHuman) {
         if (drawSoundLoaded_) {
-            drawSound_.play();
+           drawSound_.play();
         }
 
         message_ = drawnByHuman

@@ -107,6 +107,9 @@
     <ClCompile Include="card_text.cpp">
       <Filter>Source Files\macao\rendering</Filter>
     </ClCompile>
+    <ClCompile Include="MacauaUI.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="MacauaUI.rc">
@@ -289,14 +292,14 @@
     </Font>
   </ItemGroup>
   <ItemGroup>
-    <None Include="packages.config" />
-  </ItemGroup>
-  <ItemGroup>
     <Media Include="Assets\sounds\card_draw.wav">
       <Filter>Assets\sounds</Filter>
     </Media>
     <Media Include="Assets\sounds\card_play.wav">
       <Filter>Assets\sounds</Filter>
     </Media>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
   </ItemGroup>
 </Project>
