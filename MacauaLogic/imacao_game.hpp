@@ -31,6 +31,7 @@ namespace macao {
         virtual int getPenaltyCards() const noexcept = 0;
         virtual std::optional<CardSuit> getRequestedSuit() const noexcept = 0;
         virtual Card getPlayerCard(int index) const = 0;
+        virtual void update(double deltaSeconds) = 0;
     };
 
     std::unique_ptr<IMacaoGame> createMacaoGame();

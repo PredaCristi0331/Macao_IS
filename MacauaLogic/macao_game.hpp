@@ -34,6 +34,7 @@ namespace macao {
         int getBotCardCount() const noexcept override;
         int getPenaltyCards() const noexcept override;
         Card getPlayerCard(int index) const override;
+        void update(double deltaSeconds) override;
 
 
     private:
@@ -63,6 +64,8 @@ namespace macao {
         bool skipNextTurn_{ false };
         std::vector<IMacaoObserver*> observers_;
         bool awaitingMacaoCall_{ false };
+        double botTurnDelayRemaining_{ 0.0 };
+        double macaoCallRemaining_{ 0.0 };
     };
 
     std::unique_ptr<IMacaoGame> createMacaoGame();

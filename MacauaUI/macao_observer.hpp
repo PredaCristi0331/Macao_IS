@@ -20,7 +20,7 @@ namespace macao::ui {
         void onCardDrawn(bool drawnByHuman) override;
         void onTurnChanged(macao::GamePhase phase) override;
         void onPenaltyAccumulated(int cardsToDraw) override;
-        void onPlayerCalledMacao(bool calledCorrectly) override;
+        void onMacaoCalled(bool byHuman, bool calledCorrectly) override;
         void onGameOver(bool humanWon) override;
 
         const std::string& message() const noexcept;

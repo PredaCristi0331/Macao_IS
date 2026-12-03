@@ -20,7 +20,8 @@ namespace macao::ui {
             const macao::Card& card,
             float x,
             float y,
-            bool hidden = false
+            bool hidden = false,
+            bool selected=false
         ) const;
 
     private:

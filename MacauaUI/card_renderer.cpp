@@ -1,6 +1,7 @@
 #include "card_renderer.hpp"
 
 #include <SFML/Graphics/Sprite.hpp>
+#include<SFML/Graphics/RectangleShape.hpp>
 #include <stdexcept>
 
 namespace macao::ui {
@@ -73,7 +74,8 @@ namespace macao::ui {
         const macao::Card& card,
         float x,
         float y,
-        bool hidden
+        bool hidden,
+        bool selected
     ) const {
         constexpr float targetWidth = 80.0F;
         constexpr float targetHeight = 120.0F;
@@ -85,11 +87,13 @@ namespace macao::ui {
 
         sf::Sprite sprite(*tex);
         sprite.setPosition(x, y);
-        sprite.setScale(
-            targetWidth / static_cast<float>(tex->getSize().x),
-            targetHeight / static_cast<float>(tex->getSize().y)
+        sf::RectangleShape cardShape({ targetWidth, targetHeight });
+        cardShape.setPosition(x, y);
+        cardShape.setFillColor(sf::Color::Transparent);
+        cardShape.setOutlineColor(
+            selected ? sf::Color::Yellow : sf::Color::Black
         );
-        window.draw(sprite);
+        cardShape.setOutlineThickness(selected ? 5.0F : 2.0F);
     }
 
 } // namespace macao::ui
