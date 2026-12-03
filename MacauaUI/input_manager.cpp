@@ -60,21 +60,17 @@ namespace macao::ui {
             return UiAction::CallMacao;
         }
 
-        if (contains(x, y, 390, ButtonY, 100, ButtonHeight)) {
+        if (x >= 320 && x <= 420 && y >= 20 && y <= 70) {
             return UiAction::SelectHearts;
-        }
 
-        if (contains(x, y, 500, ButtonY, 100, ButtonHeight)) {
+        if (x >= 430 && x <= 530 && y >= 20 && y <= 70) {
             return UiAction::SelectDiamonds;
-        }
 
-        if (contains(x, y, 610, ButtonY, 100, ButtonHeight)) {
+        if (x >= 540 && x <= 640 && y >= 20 && y <= 70) {
             return UiAction::SelectClubs;
-        }
 
-        if (contains(x, y, 720, ButtonY, 100, ButtonHeight)) {
+        if (x >= 650 && x <= 750 && y >= 20 && y <= 70) {
             return UiAction::SelectSpades;
-        }
 
         // Selectează cartea; nu o juca până la apăsarea butonului „Joacă”.
         constexpr int CardWidth = 80;
