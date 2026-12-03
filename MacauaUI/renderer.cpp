@@ -46,7 +46,9 @@ namespace macao::ui {
         const MacaoObserver& observer
     ) const {
         drawBackground(window);
+        drawExitButton(window);
 
+        
         if (game.getPhase() == macao::GamePhase::WaitingToStart) {
             drawStartScreen(window);
             window.display();
@@ -109,33 +111,25 @@ namespace macao::ui {
         sf::RenderWindow& window,
         const macao::IMacaoGame& game
     ) const {
-        constexpr float cardWidth = 80.0F;
-        constexpr float margin = 20.0F;
-        constexpr float maxSpacing = 95.0F;
-
         const int count = game.getPlayerCardCount();
-        const float windowWidth =
-            static_cast<float>(window.getSize().x);
-
-        float spacing = 0.0F;
-        if (count > 1) {
-            const float availableSpacing =
-                (windowWidth - 2.0F * margin - cardWidth) /
-                static_cast<float>(count - 1);
-
-            spacing = std::max(0.0F, std::min(maxSpacing, availableSpacing));
-        }
-
-        const float totalWidth =
-            cardWidth + static_cast<float>(count - 1) * spacing;
-        const float startX = std::max(0.0F, (windowWidth - totalWidth) / 2.0F);
 
         for (int index = 0; index < count; ++index) {
+            const float x = 20.0F + static_cast<float>(index * 95);
+
+            // Dreptunghi de diagnostic: verifică dacă zona mâinii se desenează.
+            sf::RectangleShape debugCard({ 80.0F, 120.0F });
+            debugCard.setPosition(x, 460.0F);
+            debugCard.setFillColor(sf::Color::White);
+            debugCard.setOutlineColor(sf::Color::Magenta);
+            debugCard.setOutlineThickness(3.0F);
+            window.draw(debugCard);
+
             cardRenderer_.drawCard(
                 window,
                 game.getPlayerCard(index),
-                startX + static_cast<float>(index) * spacing,
-                420.0F
+                x,
+                460.0F,
+                false
             );
         }
     }
@@ -210,6 +204,23 @@ namespace macao::ui {
         drawButton(500.0F, 15.0F, 100.0F, "ROMB", sf::Color(220, 110, 20));
         drawButton(610.0F, 15.0F, 100.0F, "TREFLA", sf::Color(20, 20, 20));
         drawButton(720.0F, 15.0F, 100.0F, "PICA", sf::Color(80, 80, 80));
+    }
+
+    void Renderer::drawExitButton(sf::RenderWindow& window) const {
+        sf::RectangleShape button({ 65.0F, 42.0F });
+        button.setPosition(830.0F, 15.0F);
+        button.setFillColor(sf::Color(150, 40, 40));
+        button.setOutlineColor(sf::Color::White);
+        button.setOutlineThickness(1.0F);
+        window.draw(button);
+
+        sf::Text label;
+        label.setFont(font_);
+        label.setString("IESIRE");
+        label.setCharacterSize(13);
+        label.setFillColor(sf::Color::White);
+        label.setPosition(836.0F, 27.0F);
+        window.draw(label);
     }
 
 } // namespace macao::ui

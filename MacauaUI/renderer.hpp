@@ -51,6 +51,7 @@ namespace macao::ui {
             sf::RenderWindow& window,
             const MacaoObserver& observer
         ) const;
+        void drawExitButton(sf::RenderWindow& window) const;
     };
 
 } // namespace macao::ui

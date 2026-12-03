@@ -28,7 +28,8 @@ namespace macao::ui {
         const sf::Event& event,
         int& selectedCardIndex,
         int playerCardCount,
-        int windowWidth
+        int windowWidth,
+        sf::Vector2i mousePosition
     ) const noexcept {
         if (event.type == sf::Event::Closed) {
             return UiAction::CloseWindow;
@@ -39,8 +40,8 @@ namespace macao::ui {
             return UiAction::None;
         }
 
-        const int x = event.mouseButton.x;
-        const int y = event.mouseButton.y;
+        const int x = mousePosition.x;
+        const int y = mousePosition.y;
 
         // Butonul Start din ecranul de început.
         if (contains(x, y, 350, 250, 200, 80)) {
@@ -74,6 +75,10 @@ namespace macao::ui {
 
         if (contains(x, y, 720, ButtonY, 100, ButtonHeight)) {
             return UiAction::SelectSpades;
+        }
+
+        if (x >= 830 && x < 895 && y >= 15 && y < 57) {
+            return UiAction::CloseWindow;
         }
 
         // Selectează cartea; nu o juca până la apăsarea butonului „Joacă”.

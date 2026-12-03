@@ -1,5 +1,9 @@
 #include <SFML/Graphics/RenderWindow.hpp>
 #include <SFML/Window/Event.hpp>
+#include <SFML/Graphics/View.hpp>
+#include <SFML/Window/VideoMode.hpp>
+#include <SFML/Window/WindowStyle.hpp>
+#include <SFML/System/Vector2.hpp>
 #include <fstream>
 #include <iostream>
 #include <optional>
@@ -26,10 +30,47 @@ int main() {
         }
     }
 
+    constexpr unsigned int logicalWidth = 900;
+    constexpr unsigned int logicalHeight = 600;
+
+    const sf::VideoMode desktopMode = sf::VideoMode::getDesktopMode();
+
     sf::RenderWindow window(
-        sf::VideoMode(900, 600),
-        "Macao"
+        desktopMode,
+        "Macao",
+        sf::Style::Fullscreen
     );
+
+    window.setVerticalSyncEnabled(true);
+
+    sf::View gameView(
+        sf::FloatRect(
+            0.0F,
+            0.0F,
+            static_cast<float>(logicalWidth),
+            static_cast<float>(logicalHeight)
+        )
+    );
+
+    
+    const float targetAspect =
+        static_cast<float>(logicalWidth) / logicalHeight;
+    const float screenAspect =
+        static_cast<float>(desktopMode.width) / desktopMode.height;
+
+    sf::FloatRect viewport(0.0F, 0.0F, 1.0F, 1.0F);
+
+    if (screenAspect > targetAspect) {
+        viewport.width = targetAspect / screenAspect;
+        viewport.left = (1.0F - viewport.width) / 2.0F;
+    }
+    else {
+        viewport.height = screenAspect / targetAspect;
+        viewport.top = (1.0F - viewport.height) / 2.0F;
+    }
+
+    gameView.setViewport(viewport);
+    window.setView(gameView);
 
     auto game = macao::createMacaoGame();
     if (game == nullptr) {
@@ -49,12 +90,27 @@ int main() {
         sf::Event event{};
 
         while (window.pollEvent(event)) {
-            const auto action = inputManager.processEvent(
-                event,
-                selectedCardIndex,
-                game->getPlayerCardCount(),
-                static_cast<int>(window.getSize().x)
-            );
+sf::Vector2i logicalMousePosition(-1, -1);
+
+if (event.type == sf::Event::MouseButtonPressed) {
+    const sf::Vector2f mappedPosition = window.mapPixelToCoords(
+        sf::Vector2i(event.mouseButton.x, event.mouseButton.y),
+        gameView
+    );
+
+    logicalMousePosition = sf::Vector2i(
+        static_cast<int>(mappedPosition.x),
+        static_cast<int>(mappedPosition.y)
+    );
+}
+
+const auto action = inputManager.processEvent(
+    event,
+    selectedCardIndex,
+    game->getPlayerCardCount(),
+    900,
+    logicalMousePosition
+);
 
             switch (action) {
             case macao::ui::UiAction::CloseWindow:

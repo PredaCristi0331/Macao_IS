@@ -1,6 +1,7 @@
 #pragma once
 
 #include <SFML/Window/Event.hpp>
+#include <SFML/System/Vector2.hpp>
 
 namespace macao::ui {
 
@@ -24,7 +25,8 @@ namespace macao::ui {
             const sf::Event& event,
             int& selectedCardIndex,
             int playerCardCount,
-            int windowWidth
+            int windowWidth,
+            sf::Vector2i mousePosition
         ) const noexcept;
     };
 
