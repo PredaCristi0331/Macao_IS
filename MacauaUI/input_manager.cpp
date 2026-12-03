@@ -83,7 +83,7 @@ namespace macao::ui {
 
         // Selectează cartea; nu o juca până la apăsarea butonului „Joacă”.
         constexpr int CardWidth = 80;
-        constexpr int CardTop = 420;
+        constexpr int CardTop = 460;
         constexpr int CardHeight = 120;
         constexpr int CardMargin = 20;
         constexpr int MaxCardSpacing = 95;

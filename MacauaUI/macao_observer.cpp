@@ -62,10 +62,19 @@ namespace macao::ui {
         message_ = "Penalizare activa.";
     }
 
-    void MacaoObserver::onPlayerCalledMacao(bool calledCorrectly) {
-        message_ = calledCorrectly
-            ? "Ai spus Macao!"
-            : "Anunt Macao incorect.";
+    void MacaoObserver::onMacaoCalled(
+        bool byHuman,
+        bool calledCorrectly
+    ) {
+        if (byHuman && calledCorrectly) {
+            message_ = "Ai anuntat Macao!";
+        }
+        else if (byHuman) {
+            message_ = "Ai uitat Macao: tragi 5 carti.";
+        }
+        else {
+            message_ = "Botul a anuntat Macao.";
+        }
     }
 
     void MacaoObserver::onGameOver(bool humanWon) {

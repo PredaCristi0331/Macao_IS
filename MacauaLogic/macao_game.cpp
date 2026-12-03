@@ -93,8 +93,11 @@ namespace macao {
         if (playerHand_.size() == 1) {
             awaitingMacaoCall_ = true;
             playerCalledMacao_ = false;
+            macaoCallRemaining_ = 1.0;
             return true;
         }
+
+
 
         finishHumanTurn();
         return true;
@@ -137,6 +140,7 @@ namespace macao {
         }
 
         finishHumanTurn();
+        return true;
     }
 
     bool MacaoGame::callMacao() {
@@ -148,10 +152,11 @@ namespace macao {
 
         playerCalledMacao_ = true;
         awaitingMacaoCall_ = false;
+        macaoCallRemaining_ = 0.0;
 
         for (IMacaoObserver* observer : observers_) {
             if (observer != nullptr) {
-                observer->onPlayerCalledMacao(true);
+                observer->onMacaoCalled(true, true);
             }
         }
 
@@ -168,8 +173,8 @@ namespace macao {
         }
 
         phase_ = GamePhase::BotTurn;
+        botTurnDelayRemaining_ = 1.5;
         notifyTurnChanged();
-        executeBotTurn();
     }
 
     void MacaoGame::executeBotTurn() {
@@ -360,6 +365,7 @@ namespace macao {
 
     void MacaoGame::continueAfterMacaoCall() {
         finishHumanTurn();
+        
     }
 
     Card MacaoGame::getPlayerCard(int index) const {
@@ -369,6 +375,52 @@ namespace macao {
     std::optional<CardSuit>
         MacaoGame::getRequestedSuit() const noexcept {
         return requestedSuit_;
+    }
+
+    void MacaoGame::update(double deltaSeconds) {
+        if (deltaSeconds <= 0.0 ||
+            phase_ == GamePhase::GameOver) {
+            return;
+        }
+
+        if (awaitingMacaoCall_) {
+            macaoCallRemaining_ -= deltaSeconds;
+
+            if (macaoCallRemaining_ > 0.0) {
+                return;
+            }
+
+            awaitingMacaoCall_ = false;
+            macaoCallRemaining_ = 0.0;
+
+            for (int index = 0; index < 5; ++index) {
+                const auto card = drawCardFromDeck();
+                if (!card.has_value()) {
+                    break;
+                }
+
+                playerHand_.add(*card);
+                notifyCardDrawn(true);
+            }
+
+            for (IMacaoObserver* observer : observers_) {
+                if (observer != nullptr) {
+                    observer->onMacaoCalled(false,  false);
+                }
+            }
+
+            finishHumanTurn();
+            return;
+        }
+
+        if (phase_ == GamePhase::BotTurn) {
+            botTurnDelayRemaining_ -= deltaSeconds;
+
+            if (botTurnDelayRemaining_ <= 0.0) {
+                botTurnDelayRemaining_ = 0.0;
+                executeBotTurn();
+            }
+        }
     }
 
 

@@ -43,7 +43,8 @@ namespace macao::ui {
     void Renderer::render(
         sf::RenderWindow& window,
         const macao::IMacaoGame& game,
-        const MacaoObserver& observer
+        const MacaoObserver& observer,
+		int selectedCardIndex
     ) const {
         drawBackground(window);
         drawExitButton(window);
@@ -56,7 +57,7 @@ namespace macao::ui {
         }
 
         drawButtons(window);
-        drawPlayerCards(window, game);
+        drawPlayerCards(window, game, selectedCardIndex);
         drawBotCards(window, game.getBotCardCount());
         drawTopCard(window, game);
         drawObserverStatus(window, observer);
@@ -79,12 +80,16 @@ namespace macao::ui {
         if (info.empty()) {
             return;
         }
+        sf::RectangleShape statusBackground({ 360.0F, 32.0F });
+        statusBackground.setPosition(20.0F, 65.0F);
+        statusBackground.setFillColor(sf::Color(20, 45, 35, 230));
+        window.draw(statusBackground);
 
         sf::Text statusText;
         statusText.setFont(font_);
-        statusText.setCharacterSize(18);
-        statusText.setFillColor(sf::Color::Yellow);
-        statusText.setPosition(20.0F, 180.0F);
+        statusText.setCharacterSize(16);
+        statusText.setFillColor(sf::Color::White);
+        statusText.setPosition(30.0F, 70.0F);
         statusText.setString(info);
         window.draw(statusText);
     }
@@ -109,31 +114,42 @@ namespace macao::ui {
 
     void Renderer::drawPlayerCards(
         sf::RenderWindow& window,
-        const macao::IMacaoGame& game
+        const macao::IMacaoGame& game,
+        int selectedCardIndex
     ) const {
         const int count = game.getPlayerCardCount();
+        if (count <= 0) {
+            return;
+        }
+
+        constexpr float cardWidth = 80.0F;
+        constexpr float margin = 20.0F;
+        constexpr float maxSpacing = 95.0F;
+        constexpr float logicalWidth = 900.0F;
+
+        const float spacing = count > 1
+            ? std::min(
+                maxSpacing,
+                (logicalWidth - 2.0F * margin - cardWidth) /
+                static_cast<float>(count - 1)
+            )
+            : 0.0F;
+
+        const float totalWidth =
+            cardWidth + static_cast<float>(count - 1) * spacing;
+        const float startX = (logicalWidth - totalWidth) / 2.0F;
 
         for (int index = 0; index < count; ++index) {
-            const float x = 20.0F + static_cast<float>(index * 95);
-
-            // Dreptunghi de diagnostic: verifică dacă zona mâinii se desenează.
-            sf::RectangleShape debugCard({ 80.0F, 120.0F });
-            debugCard.setPosition(x, 460.0F);
-            debugCard.setFillColor(sf::Color::White);
-            debugCard.setOutlineColor(sf::Color::Magenta);
-            debugCard.setOutlineThickness(3.0F);
-            window.draw(debugCard);
-
             cardRenderer_.drawCard(
                 window,
                 game.getPlayerCard(index),
-                x,
+                startX + static_cast<float>(index) * spacing,
                 460.0F,
-                false
+                false,
+                index == selectedCardIndex
             );
         }
     }
-
     void Renderer::drawBotCards(
         sf::RenderWindow& window,
         int cardCount

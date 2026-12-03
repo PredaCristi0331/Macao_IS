@@ -4,6 +4,7 @@
 #include <SFML/Window/VideoMode.hpp>
 #include <SFML/Window/WindowStyle.hpp>
 #include <SFML/System/Vector2.hpp>
+#include <SFML/System/Clock.hpp>
 #include <fstream>
 #include <iostream>
 #include <optional>
@@ -87,6 +88,12 @@ int main() {
     std::optional<macao::CardSuit> selectedSuit;
 
     while (window.isOpen()) {
+        sf::Clock frameClock;
+        const double deltaSeconds =
+            static_cast<double>(frameClock.restart().asSeconds());
+
+        game->update(deltaSeconds);
+
         sf::Event event{};
 
         while (window.pollEvent(event)) {
@@ -172,7 +179,7 @@ const auto action = inputManager.processEvent(
             }
         }
 
-        renderer.render(window, *game, observer);
+        renderer.render(window, *game, observer, selectedCardIndex);
     }
 
     game->removeObserver(observer);

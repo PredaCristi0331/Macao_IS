@@ -8,7 +8,8 @@ namespace macao {
     }
 
     bool SpecialCardRules::isSkipCard(const Card& card) noexcept {
-        return card.rank == CardRank::Four;
+        return card.rank == CardRank::Four ||
+            card.rank == CardRank::Seven;
     }
 
     bool SpecialCardRules::isSuitChangingCard(const Card& card) noexcept {

@@ -26,7 +26,8 @@ namespace macao {
             int cardsToDraw
         ) = 0;
 
-        virtual void onPlayerCalledMacao(
+        virtual void onMacaoCalled(
+            bool byHuman,
             bool calledCorrectly
         ) = 0;
 

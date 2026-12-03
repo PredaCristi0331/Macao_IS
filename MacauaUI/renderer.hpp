@@ -17,7 +17,8 @@ namespace macao::ui {
         void render(
             sf::RenderWindow& window,
             const macao::IMacaoGame& game,
-            const MacaoObserver& observer
+            const MacaoObserver& observer,
+            int selectedCardIndex
         ) const;
 
         explicit Renderer(const std::string& fontPath);
@@ -32,7 +33,8 @@ namespace macao::ui {
 
         void drawPlayerCards(
             sf::RenderWindow& window,
-            const macao::IMacaoGame& game
+            const macao::IMacaoGame& game,
+			int selectedCardIndex
         ) const;
 
         void drawBotCards(
