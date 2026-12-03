@@ -46,10 +46,10 @@ TEST(UiObserverTests, StoresPenaltyCountAndHandlesMacaoAndGameOverMessages) {
     EXPECT_EQ(uiObserver.penaltyCards(), 5);
     EXPECT_EQ(uiObserver.message(), "Penalizare activa.");
 
-    uiObserver.onPlayerCalledMacao(true);
+    uiObserver.onMacaoCalled(true, true);
     EXPECT_EQ(uiObserver.message(), "Ai spus Macao!");
 
-    uiObserver.onPlayerCalledMacao(false);
+    uiObserver.onMacaoCalled(false, false);
     EXPECT_EQ(uiObserver.message(), "Anunt Macao incorect.");
 
     uiObserver.onGameOver(true);
