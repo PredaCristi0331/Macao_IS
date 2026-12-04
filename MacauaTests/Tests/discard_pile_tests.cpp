@@ -29,6 +29,14 @@ TEST(DiscardPileTests, PlacingCardsUpdatesSizeAndTopCard) {
     EXPECT_EQ(pile.top(), second);
 }
 
+TEST(DiscardPileTests, DoesNotRecycleWhenOnlyTopCardExists) {
+    DiscardPile pile;
+    pile.place({CardSuit::Hearts, CardRank::Ace});
+
+    EXPECT_TRUE(pile.takeAllExceptTop().empty());
+    EXPECT_EQ(pile.size(), 1);
+}
+
 TEST(DiscardPileTests, RecyclingEmptyOrSingleCardPileReturnsNothing) {
     DiscardPile pile;
     EXPECT_TRUE(pile.takeAllExceptTop().empty());
@@ -40,6 +48,22 @@ TEST(DiscardPileTests, RecyclingEmptyOrSingleCardPileReturnsNothing) {
     EXPECT_TRUE(recycled.empty());
     EXPECT_EQ(pile.size(), 1);
     EXPECT_EQ(pile.top(), onlyCard);
+}
+
+TEST(DiscardPileTests, RecyclesAllCardsExceptTop) {
+    DiscardPile pile;
+
+    pile.place({CardSuit::Hearts, CardRank::Two});
+    pile.place({CardSuit::Clubs, CardRank::King});
+    pile.place({CardSuit::Spades, CardRank::Seven});
+
+    const auto recycled = pile.takeAllExceptTop();
+
+    ASSERT_EQ(recycled.size(), 2);
+    EXPECT_EQ(recycled[0].rank, CardRank::Two);
+    EXPECT_EQ(recycled[1].rank, CardRank::King);
+    EXPECT_EQ(pile.size(), 1);
+    EXPECT_EQ(pile.top().rank, CardRank::Seven);
 }
 
 TEST(DiscardPileTests, KeepsTopCardWhenRecycling) {

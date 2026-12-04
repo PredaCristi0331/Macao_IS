@@ -47,10 +47,13 @@ TEST(UiObserverTests, StoresPenaltyCountAndHandlesMacaoAndGameOverMessages) {
     EXPECT_EQ(uiObserver.message(), "Penalizare activa.");
 
     uiObserver.onMacaoCalled(true, true);
-    EXPECT_EQ(uiObserver.message(), "Ai spus Macao!");
+    EXPECT_EQ(uiObserver.message(), "Ai anuntat Macao!");
 
-    uiObserver.onMacaoCalled(false, false);
-    EXPECT_EQ(uiObserver.message(), "Anunt Macao incorect.");
+    uiObserver.onMacaoCalled(true, false);
+    EXPECT_EQ(uiObserver.message(), "Ai uitat Macao: tragi 5 carti.");
+
+    uiObserver.onMacaoCalled(false, true);
+    EXPECT_EQ(uiObserver.message(), "Botul a anuntat Macao.");
 
     uiObserver.onGameOver(true);
     EXPECT_EQ(uiObserver.message(), "Ai castigat!");

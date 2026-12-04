@@ -38,8 +38,8 @@ public:
 
     MOCK_METHOD(
         void,
-        onPlayerCalledMacao,
-        (bool),
+        onMacaoCalled,
+        (bool, bool),
         (override)
     );
 

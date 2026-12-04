@@ -61,6 +61,18 @@ TEST(DeckTests, EmptyDeckReturnsNoCard) {
     EXPECT_FALSE(deck.draw().has_value());
 }
 
+TEST(DeckTests, AcceptsRecycledCards) {
+    Deck deck;
+    ASSERT_TRUE(deck.draw().has_value());
+
+    deck.addCards({
+        {CardSuit::Hearts, CardRank::Ace},
+        {CardSuit::Spades, CardRank::Four}
+    });
+
+    EXPECT_EQ(deck.size(), 53);
+}
+
 TEST(DeckTests, CanAddRecycledCards) {
     Deck deck;
     deck.draw();

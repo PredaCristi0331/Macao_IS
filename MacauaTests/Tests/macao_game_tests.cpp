@@ -148,12 +148,21 @@ TEST(MacaoGameTests, RejectsAceWithoutRequestedSuitAndAcceptsAceWithRequestedSui
     FAIL();
 }
 
-TEST(MacaoGameTests, DrawsCardDuringPlayerTurnAndIncreasesHandCount) {
+TEST(MacaoGameTests, DrawsCardDuringPlayerTurnAndAdvancesBotAfterDelay) {
     const auto game = createMacaoGame();
     game->startGame();
 
     const int initialCardCount = game->getPlayerCardCount();
-    (void)game->drawCard();
+    EXPECT_TRUE(game->drawCard());
+    EXPECT_EQ(game->getPlayerCardCount(), initialCardCount + 1);
+    EXPECT_EQ(game->getPhase(), GamePhase::BotTurn);
 
-    EXPECT_GE(game->getPlayerCardCount(), initialCardCount + 1);
+    game->update(0.5);
+    EXPECT_EQ(game->getPhase(), GamePhase::BotTurn);
+
+    game->update(1.5);
+    EXPECT_TRUE(
+        game->getPhase() == GamePhase::PlayerTurn ||
+        game->getPhase() == GamePhase::GameOver
+    );
 }

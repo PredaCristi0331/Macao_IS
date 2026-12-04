@@ -74,7 +74,8 @@ TEST(ObserverTests, NotifiesCardDrawnAndTurnTransitionsWhenPlayerDraws) {
     EXPECT_CALL(observer, onTurnChanged(GamePhase::BotTurn)).Times(1);
     EXPECT_CALL(observer, onTurnChanged(GamePhase::PlayerTurn)).Times(AtLeast(0));
 
-    (void)game->drawCard();
+    EXPECT_TRUE(game->drawCard());
+    game->update(2.0);
 }
 
 TEST(ObserverTests, NotifiesPenaltyAccumulatedWhenHumanPlaysPenaltyCard) {
@@ -98,6 +99,7 @@ TEST(ObserverTests, NotifiesPenaltyAccumulatedWhenHumanPlaysPenaltyCard) {
                 EXPECT_CALL(observer, onCardPlayed(card, true)).Times(1);
 
                 ASSERT_TRUE(game->playCard(i));
+                game->update(2.0);
                 return;
             }
         }

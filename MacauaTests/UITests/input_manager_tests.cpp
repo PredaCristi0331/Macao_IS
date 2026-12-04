@@ -82,19 +82,19 @@ TEST(InputManagerUiTests, MapsSuitButtonsToSuitSelectionActions) {
     const sf::Event click = makeLeftClickEvent();
 
     EXPECT_EQ(
-        input.processEvent(click, selected, 5, 900, {420, 30}),
+        input.processEvent(click, selected, 5, 900, {370, 40}),
         UiAction::SelectHearts
     );
     EXPECT_EQ(
-        input.processEvent(click, selected, 5, 900, {530, 30}),
+        input.processEvent(click, selected, 5, 900, {480, 40}),
         UiAction::SelectDiamonds
     );
     EXPECT_EQ(
-        input.processEvent(click, selected, 5, 900, {640, 30}),
+        input.processEvent(click, selected, 5, 900, {590, 40}),
         UiAction::SelectClubs
     );
     EXPECT_EQ(
-        input.processEvent(click, selected, 5, 900, {750, 30}),
+        input.processEvent(click, selected, 5, 900, {700, 40}),
         UiAction::SelectSpades
     );
 }
@@ -105,13 +105,13 @@ TEST(InputManagerUiTests, SelectsClickedCardIndexFromPlayerHand) {
     const sf::Event click = makeLeftClickEvent();
 
     EXPECT_EQ(
-        input.processEvent(click, selected, 5, 900, {240, 460}),
+        input.processEvent(click, selected, 5, 900, {240, 500}),
         UiAction::SelectCard
     );
     EXPECT_EQ(selected, 0);
 
     EXPECT_EQ(
-        input.processEvent(click, selected, 5, 900, {630, 460}),
+        input.processEvent(click, selected, 5, 900, {630, 500}),
         UiAction::SelectCard
     );
     EXPECT_EQ(selected, 4);
@@ -123,7 +123,7 @@ TEST(InputManagerUiTests, ReturnsNoneWhenClickingCardAreaWithEmptyHand) {
     const sf::Event click = makeLeftClickEvent();
 
     EXPECT_EQ(
-        input.processEvent(click, selected, 0, 900, {450, 460}),
+        input.processEvent(click, selected, 0, 900, {450, 500}),
         UiAction::None
     );
     EXPECT_EQ(selected, -1);
