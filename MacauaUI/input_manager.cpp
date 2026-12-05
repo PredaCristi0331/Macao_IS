@@ -77,6 +77,9 @@ namespace macao::ui {
         if (x >= 830 && x < 895 && y >= 15 && y < 57) {
             return UiAction::CloseWindow;
         }
+        if (contains(x, y, 720, 65, 160, 42)) {
+            return UiAction::NewGame;
+        }
 
         // Selectează cartea; nu o juca până la apăsarea butonului „Joacă”.
         constexpr int CardWidth = 80;

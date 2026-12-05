@@ -159,6 +159,19 @@ const auto action = inputManager.processEvent(
 
             case macao::ui::UiAction::None:
                 break;
+
+            case macao::ui::UiAction::NewGame: {
+                auto newGame = macao::createMacaoGame();
+                if (newGame != nullptr) {
+                    game->removeObserver(observer);
+                    game = std::move(newGame);
+                    game->addObserver(observer);
+                    selectedCardIndex = -1;
+                    selectedSuit.reset();
+                    game->startGame();
+                }
+                break;
+            }
             }
         }
 

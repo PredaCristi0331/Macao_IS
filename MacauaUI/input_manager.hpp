@@ -16,6 +16,7 @@ namespace macao::ui {
         SelectDiamonds,
         SelectClubs,
         SelectSpades,
+        NewGame,
         CloseWindow
     };
 

@@ -220,6 +220,7 @@ namespace macao::ui {
         drawButton(500.0F, 15.0F, 100.0F, "ROMB", sf::Color(220, 110, 20));
         drawButton(610.0F, 15.0F, 100.0F, "TREFLA", sf::Color(20, 20, 20));
         drawButton(720.0F, 15.0F, 100.0F, "PICA", sf::Color(80, 80, 80));
+        drawButton(720.0F, 65.0F, 160.0F, "JOC NOU",sf::Color(40, 120, 80));
     }
 
     void Renderer::drawExitButton(sf::RenderWindow& window) const {
