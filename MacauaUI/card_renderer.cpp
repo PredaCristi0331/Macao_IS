@@ -87,6 +87,10 @@ namespace macao::ui {
 
         sf::Sprite sprite(*tex);
         sprite.setPosition(x, y);
+        sprite.setScale(
+            targetWidth / static_cast<float>(tex->getSize().x),
+            targetHeight / static_cast<float>(tex->getSize().y)
+        );
         sf::RectangleShape cardShape({ targetWidth, targetHeight });
         cardShape.setPosition(x, y);
         cardShape.setFillColor(sf::Color::Transparent);
@@ -94,6 +98,8 @@ namespace macao::ui {
             selected ? sf::Color::Yellow : sf::Color::Black
         );
         cardShape.setOutlineThickness(selected ? 5.0F : 2.0F);
+        window.draw(sprite);
+		window.draw(cardShape);
     }
 
 } // namespace macao::ui

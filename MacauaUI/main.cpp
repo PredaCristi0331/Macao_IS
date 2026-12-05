@@ -34,12 +34,12 @@ int main() {
     constexpr unsigned int logicalWidth = 900;
     constexpr unsigned int logicalHeight = 600;
 
-    const sf::VideoMode desktopMode = sf::VideoMode::getDesktopMode();
+    
 
     sf::RenderWindow window(
-        desktopMode,
+        sf::VideoMode(900, 600),
         "Macao",
-        sf::Style::Fullscreen
+        sf::Style::Titlebar | sf::Style::Close
     );
 
     window.setVerticalSyncEnabled(true);
@@ -53,24 +53,7 @@ int main() {
         )
     );
 
-    
-    const float targetAspect =
-        static_cast<float>(logicalWidth) / logicalHeight;
-    const float screenAspect =
-        static_cast<float>(desktopMode.width) / desktopMode.height;
-
-    sf::FloatRect viewport(0.0F, 0.0F, 1.0F, 1.0F);
-
-    if (screenAspect > targetAspect) {
-        viewport.width = targetAspect / screenAspect;
-        viewport.left = (1.0F - viewport.width) / 2.0F;
-    }
-    else {
-        viewport.height = screenAspect / targetAspect;
-        viewport.top = (1.0F - viewport.height) / 2.0F;
-    }
-
-    gameView.setViewport(viewport);
+    gameView.setViewport(sf::FloatRect(0.0F, 0.0F, 1.0F, 1.0F));
     window.setView(gameView);
 
     auto game = macao::createMacaoGame();
@@ -86,9 +69,9 @@ int main() {
 
     int selectedCardIndex = -1;
     std::optional<macao::CardSuit> selectedSuit;
-
+    sf::Clock frameClock;
     while (window.isOpen()) {
-        sf::Clock frameClock;
+        
         const double deltaSeconds =
             static_cast<double>(frameClock.restart().asSeconds());
 
