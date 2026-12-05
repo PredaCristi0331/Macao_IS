@@ -63,16 +63,17 @@ namespace macao::ui {
 
         if (x >= 320 && x <= 420 && y >= 20 && y <= 70) {
             return UiAction::SelectHearts;
+        }
 
-        if (x >= 430 && x <= 530 && y >= 20 && y <= 70) {
-            return UiAction::SelectDiamonds;
-
-        if (x >= 540 && x <= 640 && y >= 20 && y <= 70) {
-            return UiAction::SelectClubs;
-
-        if (x >= 650 && x <= 750 && y >= 20 && y <= 70) {
-            return UiAction::SelectSpades;
-
+            if (x >= 430 && x <= 530 && y >= 20 && y <= 70) {
+                return UiAction::SelectDiamonds;
+            }
+            if (x >= 540 && x <= 640 && y >= 20 && y <= 70) {
+                return UiAction::SelectClubs;
+            }
+            if (x >= 650 && x <= 750 && y >= 20 && y <= 70) {
+                return UiAction::SelectSpades;
+            }
         if (x >= 830 && x < 895 && y >= 15 && y < 57) {
             return UiAction::CloseWindow;
         }
