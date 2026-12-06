@@ -1,8 +1,7 @@
 #pragma once
 
+#include "pch.h"
 #include "card.hpp"
-
-#include"pch.h"
 
 namespace macao {
 

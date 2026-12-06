@@ -23,13 +23,7 @@ int main() {
 
 
     const std::string fontPath = "Assets/fonts/arial.ttf";
-    {
-        std::ifstream fontCheck(fontPath, std::ios::binary);
-        if (!fontCheck.good()) {
 
-            // return 1;
-        }
-    }
 
     constexpr unsigned int logicalWidth = 900;
     constexpr unsigned int logicalHeight = 600;

@@ -1,3 +1,4 @@
+#include "pch.h"
 #include "special_card_rules.hpp"
 
 namespace macao {
@@ -8,8 +9,7 @@ namespace macao {
     }
 
     bool SpecialCardRules::isSkipCard(const Card& card) noexcept {
-        return card.rank == CardRank::Four ||
-            card.rank == CardRank::Seven;
+        return card.rank == CardRank::Four;
     }
 
     bool SpecialCardRules::isSuitChangingCard(const Card& card) noexcept {

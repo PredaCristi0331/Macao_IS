@@ -44,12 +44,11 @@ namespace macao::ui {
         sf::RenderWindow& window,
         const macao::IMacaoGame& game,
         const MacaoObserver& observer,
-		int selectedCardIndex
+        int selectedCardIndex
     ) const {
         drawBackground(window);
         drawExitButton(window);
 
-        
         if (game.getPhase() == macao::GamePhase::WaitingToStart) {
             drawStartScreen(window);
             window.display();
@@ -80,7 +79,8 @@ namespace macao::ui {
         if (info.empty()) {
             return;
         }
-        sf::RectangleShape statusBackground({ 360.0F, 32.0F });
+
+        sf::RectangleShape statusBackground({ 480.0F, 32.0F });
         statusBackground.setPosition(20.0F, 65.0F);
         statusBackground.setFillColor(sf::Color(20, 45, 35, 230));
         window.draw(statusBackground);
@@ -150,6 +150,7 @@ namespace macao::ui {
             );
         }
     }
+
     void Renderer::drawBotCards(
         sf::RenderWindow& window,
         int cardCount
@@ -164,7 +165,7 @@ namespace macao::ui {
                 window,
                 hiddenCard,
                 20.0F + static_cast<float>(index * 55),
-                80.0F,
+                112.0F,
                 true
             );
         }
@@ -178,7 +179,7 @@ namespace macao::ui {
             window,
             game.getTopDiscardCard(),
             400.0F,
-            220.0F
+            240.0F
         );
     }
 
@@ -220,7 +221,7 @@ namespace macao::ui {
         drawButton(500.0F, 15.0F, 100.0F, "ROMB", sf::Color(220, 110, 20));
         drawButton(610.0F, 15.0F, 100.0F, "TREFLA", sf::Color(20, 20, 20));
         drawButton(720.0F, 15.0F, 100.0F, "PICA", sf::Color(80, 80, 80));
-        drawButton(720.0F, 65.0F, 160.0F, "JOC NOU",sf::Color(40, 120, 80));
+        drawButton(720.0F, 65.0F, 160.0F, "JOC NOU", sf::Color(40, 120, 80));
     }
 
     void Renderer::drawExitButton(sf::RenderWindow& window) const {

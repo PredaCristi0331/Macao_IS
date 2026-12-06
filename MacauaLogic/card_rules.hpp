@@ -3,7 +3,7 @@
 #include <optional>
 
 #include "card.hpp"
-
+#include "card_types.hpp"
 
 namespace macao {
 
@@ -13,7 +13,8 @@ namespace macao {
             const Card& card,
             const Card& topCard,
             int activePenalty,
-            std::optional<CardSuit> requestedSuit = std::nullopt
+            std::optional<CardSuit> requestedSuit = std::nullopt,
+            int pendingSkips = 0
         ) noexcept;
     };
 

@@ -1,5 +1,6 @@
 #pragma once
 
+#include <optional>
 #include "card.hpp"
 #include "card_types.hpp"
 
@@ -34,6 +35,22 @@ namespace macao {
         virtual void onGameOver(
             bool humanWon
         ) = 0;
+
+        virtual void onSuitRequested(
+            std::optional<CardSuit>
+        ) {
+        }
+
+        virtual void onTurnSkipped(
+            bool skippedHuman,
+            int skippedTurns = 1
+        ) {
+        }
+
+        virtual void onSkipAccumulated(
+            int pendingSkips
+        ) {
+        }
     };
 
 } // namespace macao
