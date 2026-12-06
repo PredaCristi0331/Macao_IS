@@ -69,12 +69,6 @@
     <ClInclude Include="macao_game.hpp">
       <Filter>Header Files\macao\game</Filter>
     </ClInclude>
-    <ClInclude Include="game_state.hpp">
-      <Filter>Header Files\macao\game</Filter>
-    </ClInclude>
-    <ClInclude Include="player.hpp">
-      <Filter>Header Files\macao\game</Filter>
-    </ClInclude>
     <ClInclude Include="deck.hpp">
       <Filter>Header Files\macao\cards</Filter>
     </ClInclude>

@@ -161,14 +161,12 @@
     <ClInclude Include="card_types.hpp" />
     <ClInclude Include="deck.hpp" />
     <ClInclude Include="framework.h" />
-    <ClInclude Include="game_state.hpp" />
     <ClInclude Include="hand.hpp" />
     <ClInclude Include="imacao_game.hpp" />
     <ClInclude Include="imacao_observer.hpp" />
     <ClInclude Include="macao_game.hpp" />
     <ClInclude Include="pch.h" />
     <ClInclude Include="penalty_rules.hpp" />
-    <ClInclude Include="player.hpp" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="bot_strategy.cpp" />
