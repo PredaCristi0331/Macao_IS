@@ -53,7 +53,7 @@ TEST(InputManagerUiTests, IgnoresRightClickAndEmptyTableClicks) {
     );
 }
 
-TEST(InputManagerUiTests, MapsPrimaryActionButtonsToExpectedActions) {
+TEST(InputManagerUiTests, MapsPrimaryAndNewGameButtonsToExpectedActions) {
     InputManager input;
     int selected = -1;
     const sf::Event click = makeLeftClickEvent();
@@ -74,6 +74,10 @@ TEST(InputManagerUiTests, MapsPrimaryActionButtonsToExpectedActions) {
         input.processEvent(click, selected, 5, 900, {300, 30}),
         UiAction::CallMacao
     );
+    EXPECT_EQ(
+        input.processEvent(click, selected, 5, 900, {780, 80}),
+        UiAction::NewGame
+    );
 }
 
 TEST(InputManagerUiTests, MapsSuitButtonsToSuitSelectionActions) {
@@ -82,19 +86,19 @@ TEST(InputManagerUiTests, MapsSuitButtonsToSuitSelectionActions) {
     const sf::Event click = makeLeftClickEvent();
 
     EXPECT_EQ(
-        input.processEvent(click, selected, 5, 900, {370, 40}),
+        input.processEvent(click, selected, 5, 900, {420, 30}),
         UiAction::SelectHearts
     );
     EXPECT_EQ(
-        input.processEvent(click, selected, 5, 900, {480, 40}),
+        input.processEvent(click, selected, 5, 900, {530, 30}),
         UiAction::SelectDiamonds
     );
     EXPECT_EQ(
-        input.processEvent(click, selected, 5, 900, {590, 40}),
+        input.processEvent(click, selected, 5, 900, {640, 30}),
         UiAction::SelectClubs
     );
     EXPECT_EQ(
-        input.processEvent(click, selected, 5, 900, {700, 40}),
+        input.processEvent(click, selected, 5, 900, {750, 30}),
         UiAction::SelectSpades
     );
 }

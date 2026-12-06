@@ -1,5 +1,7 @@
 #pragma once
 
+#include <optional>
+
 #include <gmock/gmock.h>
 
 #include "imacao_observer.hpp"
@@ -47,6 +49,27 @@ public:
         void,
         onGameOver,
         (bool),
+        (override)
+    );
+
+    MOCK_METHOD(
+        void,
+        onSuitRequested,
+        (std::optional<macao::CardSuit>),
+        (override)
+    );
+
+    MOCK_METHOD(
+        void,
+        onTurnSkipped,
+        (bool, int),
+        (override)
+    );
+
+    MOCK_METHOD(
+        void,
+        onSkipAccumulated,
+        (int),
         (override)
     );
 };

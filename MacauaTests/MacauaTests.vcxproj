@@ -122,14 +122,10 @@
     <ClCompile Include="Tests\special_card_rules_tests.cpp" />
     <ClCompile Include="Tests\penalty_rules_tests.cpp" />
     <ClCompile Include="UITests\card_text_tests.cpp" />
-    <ClCompile Include="UITests\input_manager_tests.cpp">
-      <ExcludedFromBuild>true</ExcludedFromBuild>
-    </ClCompile>
+    <ClCompile Include="UITests\input_manager_tests.cpp" />
     <ClCompile Include="UITests\ui_observer_tests.cpp" />
     <ClCompile Include="..\MacauaUI\card_text.cpp" />
-    <ClCompile Include="..\MacauaUI\input_manager.cpp">
-      <ExcludedFromBuild>true</ExcludedFromBuild>
-    </ClCompile>
+    <ClCompile Include="..\MacauaUI\input_manager.cpp" />
     <ClCompile Include="..\MacauaUI\macao_observer.cpp" />
   </ItemGroup>
   <ItemGroup>

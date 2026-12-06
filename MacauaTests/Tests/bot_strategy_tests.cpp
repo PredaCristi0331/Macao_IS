@@ -56,7 +56,7 @@ TEST(BotStrategyTests, ChoosesPenaltyCardDuringPenalty) {
     Hand hand;
     hand.add({CardSuit::Hearts, CardRank::King});
     hand.add({CardSuit::Hearts, CardRank::Ace});
-    hand.add({CardSuit::Clubs, CardRank::Two});
+    hand.add({CardSuit::Hearts, CardRank::Three});
 
     const Card top{CardSuit::Hearts, CardRank::Two};
 
@@ -71,4 +71,23 @@ TEST(BotStrategyTests, ReturnsMinusOneDuringPenaltyWithoutCounterCard) {
     const Card top{CardSuit::Hearts, CardRank::Three};
 
     EXPECT_EQ(BotStrategy::chooseCardIndex(hand, top, 3), -1);
+}
+
+TEST(BotStrategyTests, RespectsRequestedSuitAndPendingSkips) {
+    Hand hand;
+    hand.add({CardSuit::Diamonds, CardRank::Seven});
+    hand.add({CardSuit::Clubs, CardRank::Seven});
+    hand.add({CardSuit::Spades, CardRank::Four});
+
+    const Card topAce{CardSuit::Diamonds, CardRank::Ace};
+    EXPECT_EQ(
+        BotStrategy::chooseCardIndex(hand, topAce, 0, CardSuit::Clubs, 0),
+        1
+    );
+
+    const Card topFour{CardSuit::Hearts, CardRank::Four};
+    EXPECT_EQ(
+        BotStrategy::chooseCardIndex(hand, topFour, 0, std::nullopt, 1),
+        2
+    );
 }

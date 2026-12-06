@@ -9,10 +9,13 @@ using namespace macao;
 using namespace macao::tests;
 using namespace testing;
 
-TEST(ObserverTests, NotifiesObserverWhenGameStarts) {
+TEST(ObserverTests, NotifiesObserverAndResetsCountersWhenGameStarts) {
     auto game = createMacaoGame();
-    MockMacaoObserver observer;
+    NiceMock<MockMacaoObserver> observer;
 
+    EXPECT_CALL(observer, onPenaltyAccumulated(0)).Times(1);
+    EXPECT_CALL(observer, onSkipAccumulated(0)).Times(1);
+    EXPECT_CALL(observer, onSuitRequested( Eq(std::nullopt) )).Times(1);
     EXPECT_CALL(
         observer,
         onTurnChanged(GamePhase::PlayerTurn)
@@ -24,12 +27,7 @@ TEST(ObserverTests, NotifiesObserverWhenGameStarts) {
 
 TEST(ObserverTests, DoesNotNotifyRemovedObserver) {
     auto game = createMacaoGame();
-    MockMacaoObserver observer;
-
-    EXPECT_CALL(
-        observer,
-        onTurnChanged(_)
-    ).Times(0);
+    StrictMock<MockMacaoObserver> observer;
 
     game->addObserver(observer);
     game->removeObserver(observer);
@@ -38,7 +36,7 @@ TEST(ObserverTests, DoesNotNotifyRemovedObserver) {
 
 TEST(ObserverTests, DoesNotRegisterObserverTwice) {
     auto game = createMacaoGame();
-    MockMacaoObserver observer;
+    NiceMock<MockMacaoObserver> observer;
 
     EXPECT_CALL(
         observer,
@@ -52,8 +50,8 @@ TEST(ObserverTests, DoesNotRegisterObserverTwice) {
 
 TEST(ObserverTests, NotifiesAllRegisteredObserversOnStart) {
     auto game = createMacaoGame();
-    MockMacaoObserver firstObserver;
-    MockMacaoObserver secondObserver;
+    NiceMock<MockMacaoObserver> firstObserver;
+    NiceMock<MockMacaoObserver> secondObserver;
 
     EXPECT_CALL(firstObserver, onTurnChanged(GamePhase::PlayerTurn)).Times(1);
     EXPECT_CALL(secondObserver, onTurnChanged(GamePhase::PlayerTurn)).Times(1);
@@ -70,9 +68,11 @@ TEST(ObserverTests, NotifiesCardDrawnAndTurnTransitionsWhenPlayerDraws) {
     NiceMock<MockMacaoObserver> observer;
     game->addObserver(observer);
 
+    EXPECT_CALL(observer, onCardDrawn(false)).Times(AnyNumber());
     EXPECT_CALL(observer, onCardDrawn(true)).Times(1);
-    EXPECT_CALL(observer, onTurnChanged(GamePhase::BotTurn)).Times(1);
-    EXPECT_CALL(observer, onTurnChanged(GamePhase::PlayerTurn)).Times(AtLeast(0));
+    EXPECT_CALL(observer, onTurnChanged(_)).Times(AnyNumber());
+    EXPECT_CALL(observer, onTurnChanged(GamePhase::BotTurn)).Times(AtLeast(1));
+    EXPECT_CALL(observer, onTurnChanged(GamePhase::PlayerTurn)).Times(1);
 
     EXPECT_TRUE(game->drawCard());
     game->update(2.0);

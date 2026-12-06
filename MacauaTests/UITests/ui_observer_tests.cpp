@@ -57,7 +57,26 @@ TEST(UiObserverTests, StoresPenaltyCountAndHandlesMacaoAndGameOverMessages) {
 
     uiObserver.onGameOver(true);
     EXPECT_EQ(uiObserver.message(), "Ai castigat!");
+    EXPECT_EQ(uiObserver.penaltyCards(), 0);
 
     uiObserver.onGameOver(false);
     EXPECT_EQ(uiObserver.message(), "Botul a castigat.");
+}
+
+TEST(UiObserverTests, FormatsSkipTurnsAndRequestedSuitSuffixes) {
+    MacaoObserver uiObserver;
+
+    uiObserver.onTurnSkipped(true, 1);
+    EXPECT_EQ(uiObserver.message(), "Stai 1 tura.");
+
+    uiObserver.onTurnSkipped(false, 2);
+    EXPECT_EQ(uiObserver.message(), "Botul sta 2 ture.");
+
+    uiObserver.onTurnChanged(GamePhase::PlayerTurn);
+    uiObserver.onSkipAccumulated(2);
+    uiObserver.onSuitRequested(CardSuit::Spades);
+    EXPECT_EQ(
+        uiObserver.message(),
+        "Este randul tau. | Ture de stat: 2 | Simbol cerut: PICA"
+    );
 }

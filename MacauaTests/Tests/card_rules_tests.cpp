@@ -62,3 +62,14 @@ TEST(CardRulesTests, DuringActivePenaltyAllowsOnlyMatchingPenaltyCards) {
     EXPECT_FALSE(CardRules::canPlay(sameSuitNormal, topTwo, 2));
     EXPECT_FALSE(CardRules::canPlay(aceCard, topTwo, 2));
 }
+
+TEST(CardRulesTests, DuringPendingSkipsAllowsOnlyFourCard) {
+    const Card topFour{CardSuit::Hearts, CardRank::Four};
+    const Card counterFour{CardSuit::Spades, CardRank::Four};
+    const Card sameSuitKing{CardSuit::Hearts, CardRank::King};
+    const Card aceCard{CardSuit::Diamonds, CardRank::Ace};
+
+    EXPECT_TRUE(CardRules::canPlay(counterFour, topFour, 0, std::nullopt, 1));
+    EXPECT_FALSE(CardRules::canPlay(sameSuitKing, topFour, 0, std::nullopt, 1));
+    EXPECT_FALSE(CardRules::canPlay(aceCard, topFour, 0, std::nullopt, 1));
+}

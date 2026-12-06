@@ -13,13 +13,19 @@ using namespace testing;
 
 namespace {
 
-void advanceBotTurnIfActive(IMacaoGame& game) {
-    if (game.getPhase() == GamePhase::BotTurn) {
+void advanceAllBotTurns(IMacaoGame& game) {
+    int guard = 0;
+    while (game.getPhase() == GamePhase::BotTurn && guard < 20) {
+        ++guard;
         game.update(2.0);
     }
 }
 
-int chooseBestPlayableIndex(const IMacaoGame& game, std::optional<CardSuit>& suitChoice) {
+int chooseBestPlayableIndex(
+    const IMacaoGame& game,
+    int pendingSkips,
+    std::optional<CardSuit>& suitChoice
+) {
     suitChoice = std::nullopt;
     const Card top = game.getTopDiscardCard();
     const int penalty = game.getPenaltyCards();
@@ -29,7 +35,7 @@ int chooseBestPlayableIndex(const IMacaoGame& game, std::optional<CardSuit>& sui
 
     for (int i = 0; i < game.getPlayerCardCount(); ++i) {
         const Card card = game.getPlayerCard(i);
-        if (!CardRules::canPlay(card, top, penalty, requested)) {
+        if (!CardRules::canPlay(card, top, penalty, requested, pendingSkips)) {
             continue;
         }
         if (card.rank == CardRank::Four) {
@@ -39,7 +45,7 @@ int chooseBestPlayableIndex(const IMacaoGame& game, std::optional<CardSuit>& sui
 
     for (int i = 0; i < game.getPlayerCardCount(); ++i) {
         const Card card = game.getPlayerCard(i);
-        if (!CardRules::canPlay(card, top, penalty, requested)) {
+        if (!CardRules::canPlay(card, top, penalty, requested, pendingSkips)) {
             continue;
         }
         if (card.rank == CardRank::Ace) {
@@ -66,32 +72,52 @@ int chooseBestPlayableIndex(const IMacaoGame& game, std::optional<CardSuit>& sui
 
 }
 
-TEST(ComplexScenariosTests, FourPlayedByHumanSkipsBotTurnCompletely) {
-    for (int attempt = 0; attempt < 400; ++attempt) {
+TEST(ComplexScenariosTests, FourPlayedByHumanSkipsBotTurnAndNotifiesObserver) {
+    for (int attempt = 0; attempt < 1000; ++attempt) {
         auto game = createMacaoGame();
         game->startGame();
 
         const Card top = game->getTopDiscardCard();
+        int fourIndex = -1;
+        Card fourCard{};
         for (int i = 0; i < game->getPlayerCardCount(); ++i) {
             const Card candidate = game->getPlayerCard(i);
             if (candidate.rank == CardRank::Four &&
                 CardRules::canPlay(candidate, top, 0)) {
-                StrictMock<MockMacaoObserver> observer;
-                game->addObserver(observer);
-
-                {
-                    InSequence seq;
-                    EXPECT_CALL(observer, onCardPlayed(candidate, true)).Times(1);
-                    EXPECT_CALL(observer, onTurnChanged(GamePhase::PlayerTurn)).Times(1);
-                }
-
-                ASSERT_TRUE(game->playCard(i));
-                EXPECT_EQ(game->getPhase(), GamePhase::PlayerTurn);
-                EXPECT_EQ(game->getPlayerCardCount(), 4);
-                EXPECT_EQ(game->getBotCardCount(), 5);
-                EXPECT_EQ(game->getTopDiscardCard(), candidate);
-                return;
+                fourIndex = i;
+                fourCard = candidate;
+                break;
             }
+        }
+
+        if (fourIndex < 0) {
+            continue;
+        }
+
+        NiceMock<MockMacaoObserver> observer;
+        int skipAccumulatedVal = -1;
+        bool botWasSkipped = false;
+        ON_CALL(observer, onSkipAccumulated(_)).WillByDefault([&skipAccumulatedVal](int s) {
+            skipAccumulatedVal = s;
+        });
+        ON_CALL(observer, onTurnSkipped(false, 1)).WillByDefault([&botWasSkipped](bool, int) {
+            botWasSkipped = true;
+        });
+        game->addObserver(observer);
+
+        ASSERT_TRUE(game->playCard(fourIndex));
+        EXPECT_EQ(skipAccumulatedVal, 1);
+        EXPECT_EQ(game->getPhase(), GamePhase::BotTurn);
+
+        advanceAllBotTurns(*game);
+
+        if (botWasSkipped) {
+            EXPECT_EQ(skipAccumulatedVal, 0);
+            EXPECT_EQ(game->getPhase(), GamePhase::PlayerTurn);
+            EXPECT_EQ(game->getPlayerCardCount(), 4);
+            EXPECT_EQ(game->getBotCardCount(), 5);
+            EXPECT_EQ(game->getTopDiscardCard(), fourCard);
+            return;
         }
     }
 
@@ -119,7 +145,7 @@ TEST(ComplexScenariosTests, PenaltyChainBotCountersHumanPenaltyAndAccumulatesFor
         }
 
         ASSERT_TRUE(game->playCard(penaltyIndex));
-        advanceBotTurnIfActive(*game);
+        advanceAllBotTurns(*game);
 
         if (game->getPhase() == GamePhase::PlayerTurn &&
             game->getPenaltyCards() >= 4) {
@@ -171,7 +197,7 @@ TEST(ComplexScenariosTests, PenaltyForcedOnBotMakesBotDrawExactPenaltyAndResetsC
         game->addObserver(observer);
 
         ASSERT_TRUE(game->playCard(penaltyIndex));
-        advanceBotTurnIfActive(*game);
+        advanceAllBotTurns(*game);
 
         if (botDrawnCards == expectedPenalty && game->getPenaltyCards() == 0) {
             EXPECT_EQ(game->getBotCardCount(), 5 + expectedPenalty);
@@ -183,9 +209,18 @@ TEST(ComplexScenariosTests, PenaltyForcedOnBotMakesBotDrawExactPenaltyAndResetsC
     FAIL();
 }
 
-TEST(ComplexScenariosTests, AceRequestedSuitPersistsAndBlocksMismatchedSuitOnNextPlayerTurn) {
-    for (int attempt = 0; attempt < 2000; ++attempt) {
+TEST(ComplexScenariosTests, AceRequestedSuitPersistsWhenBotDrawsAndClearsWhenBotMatches) {
+    bool verifiedPersistsWhenBotDraws = false;
+    bool verifiedClearsWhenBotPlaysMatchingCard = false;
+
+    for (int attempt = 0; attempt < 3000 && (!verifiedPersistsWhenBotDraws || !verifiedClearsWhenBotPlaysMatchingCard); ++attempt) {
         auto game = createMacaoGame();
+        NiceMock<MockMacaoObserver> observer;
+        int trackedSkips = 0;
+        ON_CALL(observer, onSkipAccumulated(_)).WillByDefault([&trackedSkips](int s) {
+            trackedSkips = s;
+        });
+        game->addObserver(observer);
         game->startGame();
 
         int aceIndex = -1;
@@ -219,42 +254,59 @@ TEST(ComplexScenariosTests, AceRequestedSuitPersistsAndBlocksMismatchedSuitOnNex
         }
 
         ASSERT_TRUE(game->playCard(aceIndex, chosenSuit));
-        advanceBotTurnIfActive(*game);
+        ASSERT_EQ(game->getRequestedSuit(), chosenSuit);
+        advanceAllBotTurns(*game);
 
         if (game->getPhase() != GamePhase::PlayerTurn ||
-            game->getPenaltyCards() > 0) {
+            game->getPenaltyCards() > 0 ||
+            trackedSkips > 0) {
             continue;
         }
 
-        ASSERT_EQ(game->getRequestedSuit(), chosenSuit);
-
-        for (int i = 0; i < game->getPlayerCardCount(); ++i) {
-            const Card c = game->getPlayerCard(i);
-            if (c.rank != CardRank::Ace && c.suit != chosenSuit) {
-                EXPECT_FALSE(game->playCard(i));
-                return;
+        if (game->getBotCardCount() == 6 && !verifiedPersistsWhenBotDraws) {
+            ASSERT_EQ(game->getRequestedSuit(), chosenSuit);
+            for (int i = 0; i < game->getPlayerCardCount(); ++i) {
+                const Card c = game->getPlayerCard(i);
+                if (c.rank != CardRank::Ace && c.suit != chosenSuit) {
+                    EXPECT_FALSE(game->playCard(i));
+                    verifiedPersistsWhenBotDraws = true;
+                    break;
+                }
             }
+        } else if (game->getBotCardCount() == 4 &&
+                   game->getTopDiscardCard().rank != CardRank::Ace &&
+                   !verifiedClearsWhenBotPlaysMatchingCard) {
+            EXPECT_FALSE(game->getRequestedSuit().has_value());
+            EXPECT_EQ(game->getTopDiscardCard().suit, chosenSuit);
+            verifiedClearsWhenBotPlaysMatchingCard = true;
         }
     }
 
-    FAIL();
+    EXPECT_TRUE(verifiedPersistsWhenBotDraws);
+    EXPECT_TRUE(verifiedClearsWhenBotPlaysMatchingCard);
 }
 
 TEST(ComplexScenariosTests, MacaoAnnouncementWorkflowAtSingleRemainingCard) {
     for (int attempt = 0; attempt < 3000; ++attempt) {
         auto game = createMacaoGame();
+        NiceMock<MockMacaoObserver> tracker;
+        int trackedSkips = 0;
+        ON_CALL(tracker, onSkipAccumulated(_)).WillByDefault([&trackedSkips](int s) {
+            trackedSkips = s;
+        });
+        game->addObserver(tracker);
         game->startGame();
 
         while (game->getPhase() == GamePhase::PlayerTurn &&
                game->getPlayerCardCount() > 1) {
             std::optional<CardSuit> suitChoice;
-            const int idx = chooseBestPlayableIndex(*game, suitChoice);
+            const int idx = chooseBestPlayableIndex(*game, trackedSkips, suitChoice);
             if (idx < 0) {
                 break;
             }
             ASSERT_TRUE(game->playCard(idx, suitChoice));
             if (game->getPlayerCardCount() > 1) {
-                advanceBotTurnIfActive(*game);
+                advanceAllBotTurns(*game);
             }
         }
 
@@ -275,21 +327,27 @@ TEST(ComplexScenariosTests, MacaoAnnouncementWorkflowAtSingleRemainingCard) {
     FAIL();
 }
 
-TEST(ComplexScenariosTests, ForgettingMacaoCallAfterTimeoutPenalizesPlayerWithFiveCards) {
+TEST(ComplexScenariosTests, ForgettingMacaoCallAfterThreeSecondTimeoutPenalizesPlayerWithFiveCards) {
     for (int attempt = 0; attempt < 3000; ++attempt) {
         auto game = createMacaoGame();
+        NiceMock<MockMacaoObserver> tracker;
+        int trackedSkips = 0;
+        ON_CALL(tracker, onSkipAccumulated(_)).WillByDefault([&trackedSkips](int s) {
+            trackedSkips = s;
+        });
+        game->addObserver(tracker);
         game->startGame();
 
         while (game->getPhase() == GamePhase::PlayerTurn &&
                game->getPlayerCardCount() > 1) {
             std::optional<CardSuit> suitChoice;
-            const int idx = chooseBestPlayableIndex(*game, suitChoice);
+            const int idx = chooseBestPlayableIndex(*game, trackedSkips, suitChoice);
             if (idx < 0) {
                 break;
             }
             ASSERT_TRUE(game->playCard(idx, suitChoice));
             if (game->getPlayerCardCount() > 1) {
-                advanceBotTurnIfActive(*game);
+                advanceAllBotTurns(*game);
             }
         }
 
@@ -299,12 +357,13 @@ TEST(ComplexScenariosTests, ForgettingMacaoCallAfterTimeoutPenalizesPlayerWithFi
             game->addObserver(observer);
 
             EXPECT_CALL(observer, onMacaoCalled(false, false)).Times(1);
+            EXPECT_CALL(observer, onCardDrawn(false)).Times(AnyNumber());
             EXPECT_CALL(observer, onCardDrawn(true)).Times(5);
 
-            game->update(0.4);
+            game->update(1.5);
             EXPECT_EQ(game->getPlayerCardCount(), 1);
 
-            game->update(0.8);
+            game->update(2.0);
             EXPECT_EQ(game->getPlayerCardCount(), 6);
             return;
         }
@@ -313,20 +372,24 @@ TEST(ComplexScenariosTests, ForgettingMacaoCallAfterTimeoutPenalizesPlayerWithFi
     FAIL();
 }
 
-TEST(ComplexScenariosTests, CompleteMatchEndingInHumanVictoryTransitionsToGameOver) {
+TEST(ComplexScenariosTests, CompleteMatchEndingInHumanVictoryAndSupportingNewGameRestart) {
     for (int attempt = 0; attempt < 5000; ++attempt) {
         auto game = createMacaoGame();
         NiceMock<MockMacaoObserver> observer;
         bool humanWonNotified = false;
+        int trackedSkips = 0;
         ON_CALL(observer, onGameOver(true)).WillByDefault([&humanWonNotified](bool) {
             humanWonNotified = true;
+        });
+        ON_CALL(observer, onSkipAccumulated(_)).WillByDefault([&trackedSkips](int s) {
+            trackedSkips = s;
         });
         game->addObserver(observer);
         game->startGame();
 
         while (game->getPhase() == GamePhase::PlayerTurn) {
             std::optional<CardSuit> suitChoice;
-            const int idx = chooseBestPlayableIndex(*game, suitChoice);
+            const int idx = chooseBestPlayableIndex(*game, trackedSkips, suitChoice);
             if (idx < 0) {
                 break;
             }
@@ -341,7 +404,7 @@ TEST(ComplexScenariosTests, CompleteMatchEndingInHumanVictoryTransitionsToGameOv
                 ASSERT_TRUE(game->callMacao());
             }
 
-            advanceBotTurnIfActive(*game);
+            advanceAllBotTurns(*game);
         }
 
         if (game->getPhase() == GamePhase::GameOver &&
@@ -350,8 +413,11 @@ TEST(ComplexScenariosTests, CompleteMatchEndingInHumanVictoryTransitionsToGameOv
             EXPECT_FALSE(game->playCard(0));
             EXPECT_FALSE(game->drawCard());
             EXPECT_FALSE(game->callMacao());
+
             game->startGame();
-            EXPECT_EQ(game->getPhase(), GamePhase::GameOver);
+            EXPECT_EQ(game->getPhase(), GamePhase::PlayerTurn);
+            EXPECT_EQ(game->getPlayerCardCount(), 5);
+            EXPECT_EQ(game->getBotCardCount(), 5);
             return;
         }
     }
@@ -368,12 +434,16 @@ TEST(ComplexScenariosTests, CompleteMatchEndingInBotVictoryAndDeckRecyclingUnder
         NiceMock<MockMacaoObserver> observer;
         bool botWonNotified = false;
         int totalCardsDrawnAfterDeal = 0;
+        int trackedSkips = 0;
 
         ON_CALL(observer, onGameOver(false)).WillByDefault([&botWonNotified](bool) {
             botWonNotified = true;
         });
         ON_CALL(observer, onCardDrawn(_)).WillByDefault([&totalCardsDrawnAfterDeal](bool) {
             ++totalCardsDrawnAfterDeal;
+        });
+        ON_CALL(observer, onSkipAccumulated(_)).WillByDefault([&trackedSkips](int s) {
+            trackedSkips = s;
         });
 
         game->addObserver(observer);
@@ -386,7 +456,7 @@ TEST(ComplexScenariosTests, CompleteMatchEndingInBotVictoryAndDeckRecyclingUnder
             if (!observedDeckRecycleBeyondInitial52Cards) {
                 if (!game->drawCard()) {
                     std::optional<CardSuit> suitChoice;
-                    const int idx = chooseBestPlayableIndex(*game, suitChoice);
+                    const int idx = chooseBestPlayableIndex(*game, trackedSkips, suitChoice);
                     if (idx < 0) {
                         break;
                     }
@@ -395,22 +465,22 @@ TEST(ComplexScenariosTests, CompleteMatchEndingInBotVictoryAndDeckRecyclingUnder
                         ASSERT_TRUE(game->callMacao());
                     }
                 }
-                advanceBotTurnIfActive(*game);
+                advanceAllBotTurns(*game);
 
                 if (game->getPhase() == GamePhase::PlayerTurn &&
                     game->getPlayerCardCount() > 5) {
                     std::optional<CardSuit> suitChoice;
-                    const int idx = chooseBestPlayableIndex(*game, suitChoice);
+                    const int idx = chooseBestPlayableIndex(*game, trackedSkips, suitChoice);
                     if (idx >= 0 && game->getPlayerCardCount() > 2) {
                         ASSERT_TRUE(game->playCard(idx, suitChoice));
-                        advanceBotTurnIfActive(*game);
+                        advanceAllBotTurns(*game);
                     }
                 }
             } else {
                 if (!game->drawCard()) {
                     break;
                 }
-                advanceBotTurnIfActive(*game);
+                advanceAllBotTurns(*game);
             }
 
             if (totalCardsDrawnAfterDeal > 42) {
@@ -432,6 +502,12 @@ TEST(ComplexScenariosTests, CompleteMatchEndingInBotVictoryAndDeckRecyclingUnder
 TEST(ComplexScenariosTests, ExhaustedDeckAndNonRecyclableDiscardPileHandlesNulloptWithoutBlocking) {
     for (int attempt = 0; attempt < 500; ++attempt) {
         auto game = createMacaoGame();
+        NiceMock<MockMacaoObserver> observer;
+        int trackedSkips = 0;
+        ON_CALL(observer, onSkipAccumulated(_)).WillByDefault([&trackedSkips](int s) {
+            trackedSkips = s;
+        });
+        game->addObserver(observer);
         game->startGame();
 
         int safetyIterations = 0;
@@ -442,7 +518,7 @@ TEST(ComplexScenariosTests, ExhaustedDeckAndNonRecyclableDiscardPileHandlesNullo
             if (!game->drawCard()) {
                 break;
             }
-            advanceBotTurnIfActive(*game);
+            advanceAllBotTurns(*game);
         }
 
         if (game->getPhase() != GamePhase::PlayerTurn ||
@@ -453,17 +529,24 @@ TEST(ComplexScenariosTests, ExhaustedDeckAndNonRecyclableDiscardPileHandlesNullo
         const int humanBefore = game->getPlayerCardCount();
         const int botBefore = game->getBotCardCount();
 
-        EXPECT_FALSE(game->drawCard());
-        EXPECT_EQ(game->getPhase(), GamePhase::PlayerTurn);
-        EXPECT_EQ(game->getPlayerCardCount(), humanBefore);
-        EXPECT_EQ(game->getBotCardCount(), botBefore);
+        if (trackedSkips == 0) {
+            EXPECT_FALSE(game->drawCard());
+            EXPECT_EQ(game->getPhase(), GamePhase::PlayerTurn);
+            EXPECT_EQ(game->getPlayerCardCount(), humanBefore);
+            EXPECT_EQ(game->getBotCardCount(), botBefore);
+        }
 
         for (int i = 0; i < game->getPlayerCardCount(); ++i) {
             const Card c = game->getPlayerCard(i);
             if ((c.rank == CardRank::Two || c.rank == CardRank::Three) &&
-                CardRules::canPlay(c, game->getTopDiscardCard(), game->getPenaltyCards(), game->getRequestedSuit())) {
+                CardRules::canPlay(
+                    c,
+                    game->getTopDiscardCard(),
+                    game->getPenaltyCards(),
+                    game->getRequestedSuit(),
+                    trackedSkips)) {
                 ASSERT_TRUE(game->playCard(i));
-                advanceBotTurnIfActive(*game);
+                advanceAllBotTurns(*game);
                 EXPECT_TRUE(
                     game->getPhase() == GamePhase::PlayerTurn ||
                     game->getPhase() == GamePhase::GameOver
