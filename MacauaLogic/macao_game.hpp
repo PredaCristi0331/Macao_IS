@@ -36,18 +36,17 @@ namespace macao {
         Card getPlayerCard(int index) const override;
         void update(double deltaSeconds) override;
 
-
     private:
         void notifyCardPlayed(const Card& card, bool byHuman);
         void notifyCardDrawn(bool byHuman);
         void notifyTurnChanged();
+        void notifyTurnSkipped(bool skippedHuman, int skippedTurns);
         void notifyPenalty();
         void notifyGameOver(bool humanWon);
 
         void executeBotTurn();
         bool playBotCard();
         void finishHumanTurn();
-        void finishBotTurn();
         std::optional<Card> drawCardFromDeck();
         void recycleDiscardPile();
         void continueAfterMacaoCall();
@@ -59,9 +58,11 @@ namespace macao {
 
         GamePhase phase_{ GamePhase::WaitingToStart };
         int penaltyCards_{ 0 };
+        int pendingSkips_{ 0 };
+        int remainingHumanSkips_{ 0 };
+        int remainingBotSkips_{ 0 };
         bool playerCalledMacao_{ false };
         std::optional<CardSuit> requestedSuit_;
-        bool skipNextTurn_{ false };
         std::vector<IMacaoObserver*> observers_;
         bool awaitingMacaoCall_{ false };
         double botTurnDelayRemaining_{ 0.0 };

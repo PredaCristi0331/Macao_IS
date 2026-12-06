@@ -1,7 +1,9 @@
+// card_rules.cpp
+#include "pch.h"
 #include "card_rules.hpp"
 
 #include "penalty_rules.hpp"
-#include"pch.h"
+#include "special_card_rules.hpp"
 
 namespace macao {
 
@@ -9,10 +11,15 @@ namespace macao {
         const Card& card,
         const Card& topCard,
         int activePenalty,
-        std::optional<CardSuit> requestedSuit
+        std::optional<CardSuit> requestedSuit,
+        int pendingSkips
     ) noexcept {
         if (!PenaltyRules::canCounterPenalty(card, activePenalty)) {
             return false;
+        }
+
+        if (pendingSkips > 0) {
+            return SpecialCardRules::isSkipCard(card);
         }
 
         if (card.rank == CardRank::Ace) {

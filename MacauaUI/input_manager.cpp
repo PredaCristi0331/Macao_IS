@@ -43,12 +43,10 @@ namespace macao::ui {
         const int x = mousePosition.x;
         const int y = mousePosition.y;
 
-        // Butonul Start din ecranul de început.
         if (contains(x, y, 350, 250, 200, 80)) {
             return UiAction::StartGame;
         }
 
-        // Butoanele de joc — trebuie să corespundă cu renderer.cpp.
         if (contains(x, y, 20, ButtonY, 110, ButtonHeight)) {
             return UiAction::PlaySelectedCard;
         }
@@ -61,27 +59,30 @@ namespace macao::ui {
             return UiAction::CallMacao;
         }
 
-        if (x >= 320 && x <= 420 && y >= 20 && y <= 70) {
+        if (contains(x, y, 390, ButtonY, 100, ButtonHeight)) {
             return UiAction::SelectHearts;
         }
 
-            if (x >= 430 && x <= 530 && y >= 20 && y <= 70) {
-                return UiAction::SelectDiamonds;
-            }
-            if (x >= 540 && x <= 640 && y >= 20 && y <= 70) {
-                return UiAction::SelectClubs;
-            }
-            if (x >= 650 && x <= 750 && y >= 20 && y <= 70) {
-                return UiAction::SelectSpades;
-            }
-        if (x >= 830 && x < 895 && y >= 15 && y < 57) {
-            return UiAction::CloseWindow;
+        if (contains(x, y, 500, ButtonY, 100, ButtonHeight)) {
+            return UiAction::SelectDiamonds;
         }
-        if (contains(x, y, 720, 65, 160, 42)) {
+
+        if (contains(x, y, 610, ButtonY, 100, ButtonHeight)) {
+            return UiAction::SelectClubs;
+        }
+
+        if (contains(x, y, 720, ButtonY, 100, ButtonHeight)) {
+            return UiAction::SelectSpades;
+        }
+
+        if (contains(x, y, 720, 65, 160, ButtonHeight)) {
             return UiAction::NewGame;
         }
 
-        // Selectează cartea; nu o juca până la apăsarea butonului „Joacă”.
+        if (contains(x, y, 830, ButtonY, 65, ButtonHeight)) {
+            return UiAction::CloseWindow;
+        }
+
         constexpr int CardWidth = 80;
         constexpr int CardTop = 460;
         constexpr int CardHeight = 120;
@@ -106,7 +107,6 @@ namespace macao::ui {
             CardWidth + (playerCardCount - 1) * spacing;
         const int startX = std::max(0, (windowWidth - totalWidth) / 2);
 
-        // Inversăm ordinea pentru ca o carte desenată deasupra să fie selectată prima.
         for (int index = playerCardCount - 1; index >= 0; --index) {
             const int cardX = startX + index * spacing;
 

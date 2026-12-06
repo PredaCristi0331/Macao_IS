@@ -1,6 +1,27 @@
 #include "macao_observer.hpp"
 
 namespace macao::ui {
+    namespace {
+
+        const char* suitName(macao::CardSuit suit) noexcept {
+            switch (suit) {
+            case macao::CardSuit::Hearts:   return "INIMA";
+            case macao::CardSuit::Diamonds: return "ROMB";
+            case macao::CardSuit::Clubs:    return "TREFLA";
+            case macao::CardSuit::Spades:   return "PICA";
+            default:                        return "";
+            }
+        }
+
+        std::string formatSkipMessage(bool skippedHuman, int turns) {
+            const int count = turns > 0 ? turns : 1;
+            const std::string turnWord = count == 1 ? " tura." : " ture.";
+            return skippedHuman
+                ? ("Stai " + std::to_string(count) + turnWord)
+                : ("Botul sta " + std::to_string(count) + turnWord);
+        }
+
+    } // namespace
 
     MacaoObserver::MacaoObserver() {
         playSoundLoaded_ = playBuffer_.loadFromFile("Assets/sounds/card_play.wav");
@@ -29,7 +50,7 @@ namespace macao::ui {
 
     void MacaoObserver::onCardDrawn(bool drawnByHuman) {
         if (drawSoundLoaded_) {
-           drawSound_.play();
+            drawSound_.play();
         }
 
         message_ = drawnByHuman
@@ -58,8 +79,10 @@ namespace macao::ui {
     }
 
     void MacaoObserver::onPenaltyAccumulated(int cardsToDraw) {
-        penaltyCards_ = cardsToDraw;
-        message_ = "Penalizare activa.";
+        penaltyCards_ = cardsToDraw > 0 ? cardsToDraw : 0;
+        if (penaltyCards_ > 0) {
+            message_ = "Penalizare activa.";
+        }
     }
 
     void MacaoObserver::onMacaoCalled(
@@ -78,13 +101,46 @@ namespace macao::ui {
     }
 
     void MacaoObserver::onGameOver(bool humanWon) {
+        requestedSuit_.reset();
+        pendingSkips_ = 0;
+        penaltyCards_ = 0;
         message_ = humanWon
             ? "Ai castigat!"
             : "Botul a castigat.";
     }
 
-    const std::string& MacaoObserver::message() const noexcept {
-        return message_;
+    void MacaoObserver::onSuitRequested(std::optional<macao::CardSuit> suit) {
+        requestedSuit_ = suit;
+    }
+
+    void MacaoObserver::onTurnSkipped(bool skippedHuman, int skippedTurns) {
+        message_ = formatSkipMessage(skippedHuman, skippedTurns);
+    }
+
+    void MacaoObserver::onSkipAccumulated(int pendingSkips) {
+        pendingSkips_ = pendingSkips > 0 ? pendingSkips : 0;
+    }
+
+    std::string MacaoObserver::message() const {
+        std::string combined = message_;
+
+        if (pendingSkips_ > 0) {
+            if (!combined.empty()) {
+                combined += " | ";
+            }
+            combined += "Ture de stat: ";
+            combined += std::to_string(pendingSkips_);
+        }
+
+        if (requestedSuit_.has_value()) {
+            if (!combined.empty()) {
+                combined += " | ";
+            }
+            combined += "Simbol cerut: ";
+            combined += suitName(*requestedSuit_);
+        }
+
+        return combined;
     }
 
     int MacaoObserver::penaltyCards() const noexcept {
